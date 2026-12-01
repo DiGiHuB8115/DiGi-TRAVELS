@@ -1,1224 +1,365 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ml">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DiGi Travels - Flight Quote & Payment Portal</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-main: #0b0f19;
-            --bg-glass: rgba(20, 27, 45, 0.85);
-            --border-glass: rgba(255, 255, 255, 0.12);
-            --text-primary: #f8fafc;
-            --text-secondary: #94a3b8;
-            --accent-blue: #3b82f6;
-            --accent-green: #10b981;
-            --accent-red: #ef4444;
-            --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-        }
-
-        body.light-mode {
-            --bg-main: #f1f5f9;
-            --bg-glass: rgba(255, 255, 255, 0.92);
-            --border-glass: rgba(15, 23, 42, 0.12);
-            --text-primary: #0f172a;
-            --text-secondary: #475569;
-            --card-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-main);
-            color: var(--text-primary);
-            min-height: 100vh;
-            transition: background-color 0.3s, color 0.3s;
-            padding-bottom: 60px;
-        }
-
-        /* Header */
-        header {
-            background: var(--bg-glass);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-glass);
-            padding: 14px 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .brand-box {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .brand-logo {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid var(--accent-blue);
-            background: #fff;
-        }
-
-        .brand-title h1 {
-            font-size: 1.25rem;
-            font-weight: 800;
-            background: linear-gradient(90deg, #3b82f6, #10b981);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .brand-title span {
-            font-size: 0.75rem;
-            color: var(--text-secondary);
-            display: block;
-        }
-
-        .header-right {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .clock-box {
-            text-align: right;
-            font-size: 0.8rem;
-        }
-
-        .clock-time {
-            font-weight: 700;
-            color: var(--accent-green);
-            font-size: 0.95rem;
-        }
-
-        .clock-date {
-            color: var(--text-secondary);
-            font-size: 0.72rem;
-        }
-
-        .theme-btn {
-            background: var(--bg-main);
-            border: 1px solid var(--border-glass);
-            color: var(--text-primary);
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 1.1rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* Container */
-        .container {
-            max-width: 1100px;
-            margin: 25px auto;
-            padding: 0 16px;
-        }
-
-        /* Admin Input Panel (Hidden in Customer View) */
-        .input-panel {
-            background: var(--bg-glass);
-            border: 1px solid var(--border-glass);
-            border-radius: 16px;
-            padding: 20px;
-            box-shadow: var(--card-shadow);
-            margin-bottom: 30px;
-        }
-
-        .input-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .input-header h2 {
-            font-size: 1rem;
-            font-weight: 700;
-        }
-
-        .upi-config-row {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 12px;
-            background: rgba(59, 130, 246, 0.1);
-            padding: 10px 14px;
-            border-radius: 10px;
-            border: 1px solid rgba(59, 130, 246, 0.25);
-        }
-
-        .upi-config-row label {
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: #60a5fa;
-            white-space: nowrap;
-        }
-
-        .upi-config-row input {
-            flex: 1;
-            background: rgba(0, 0, 0, 0.3);
-            border: 1px solid var(--border-glass);
-            color: var(--text-primary);
-            padding: 7px 12px;
-            border-radius: 8px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            outline: none;
-        }
-
-        body.light-mode .upi-config-row input {
-            background: #fff;
-        }
-
-        textarea {
-            width: 100%;
-            height: 150px;
-            background: rgba(0, 0, 0, 0.25);
-            border: 1px solid var(--border-glass);
-            border-radius: 12px;
-            padding: 14px;
-            color: var(--text-primary);
-            font-size: 0.88rem;
-            resize: vertical;
-            outline: none;
-        }
-
-        body.light-mode textarea {
-            background: rgba(241, 245, 249, 0.8);
-        }
-
-        .btn-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 14px;
-        }
-
-        .btn {
-            padding: 11px 18px;
-            border-radius: 10px;
-            border: none;
-            font-weight: 700;
-            font-size: 0.86rem;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-            transition: all 0.2s;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #2563eb, #3b82f6);
-            color: white;
-        }
-
-        .btn-success {
-            background: linear-gradient(135deg, #059669, #10b981);
-            color: white;
-        }
-
-        .btn-link {
-            background: linear-gradient(135deg, #d97706, #f59e0b);
-            color: white;
-        }
-
-        .btn-share-all {
-            background: linear-gradient(135deg, #7c3aed, #ec4899);
-            color: white;
-        }
-
-        .btn-danger {
-            background: rgba(239, 68, 68, 0.15);
-            color: var(--accent-red);
-            border: 1px solid rgba(239, 68, 68, 0.3);
-        }
-
-        /* Link Share Box */
-        .share-link-box {
-            display: none;
-            margin-top: 15px;
-            padding: 12px;
-            background: rgba(16, 185, 129, 0.12);
-            border: 1px solid rgba(16, 185, 129, 0.35);
-            border-radius: 12px;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .share-link-box input {
-            flex: 1;
-            min-width: 220px;
-            background: rgba(0, 0, 0, 0.3);
-            border: 1px solid var(--border-glass);
-            color: #34d399;
-            padding: 8px 12px;
-            border-radius: 8px;
-            font-size: 0.8rem;
-        }
-
-        /* Customer Banner (Shown only when customer opens shared link) */
-        .customer-banner {
-            display: none;
-            background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(16, 185, 129, 0.2));
-            border: 1px solid rgba(59, 130, 246, 0.35);
-            border-radius: 14px;
-            padding: 14px 20px;
-            margin-bottom: 22px;
-            text-align: center;
-        }
-
-        .customer-banner h2 {
-            font-size: 1.05rem;
-            color: #38bdf8;
-            margin-bottom: 4px;
-        }
-
-        .customer-banner p {
-            font-size: 0.82rem;
-            color: var(--text-secondary);
-        }
-
-        /* Cards Grid */
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
-            gap: 24px;
-        }
-
-        @media (max-width: 540px) {
-            .cards-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .card-wrapper {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        /* Flight Card */
-        .flight-card {
-            background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
-            border-radius: 18px;
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-            color: #ffffff;
-        }
-
-        .card-top-bar {
-            height: 6px;
-            width: 100%;
-            background: linear-gradient(90deg, #3b82f6, #10b981, #f59e0b);
-        }
-
-        .fc-header {
-            padding: 15px 20px;
-            background: rgba(255, 255, 255, 0.04);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .fc-brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .fc-logo {
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            background: #fff;
-            padding: 2px;
-            object-fit: cover;
-        }
-
-        .fc-brand-name {
-            font-size: 1.05rem;
-            font-weight: 800;
-            color: #fff;
-        }
-
-        .fc-brand-sub {
-            font-size: 0.7rem;
-            color: #94a3b8;
-        }
-
-        .fc-badge {
-            background: rgba(59, 130, 246, 0.2);
-            border: 1px solid rgba(59, 130, 246, 0.4);
-            color: #60a5fa;
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 0.72rem;
-            font-weight: 700;
-        }
-
-        .fc-airline-row {
-            padding: 14px 20px 6px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .airline-info {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .airline-pill {
-            background: #2563eb;
-            color: #fff;
-            font-size: 0.75rem;
-            font-weight: 800;
-            padding: 4px 10px;
-            border-radius: 6px;
-        }
-
-        .airline-name {
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: #e2e8f0;
-        }
-
-        .price-tag {
-            background: linear-gradient(135deg, #059669, #10b981);
-            color: #fff;
-            padding: 6px 14px;
-            border-radius: 10px;
-            font-size: 1.15rem;
-            font-weight: 800;
-        }
-
-        .fc-route {
-            padding: 16px 20px;
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .city-box {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .city-box.right {
-            text-align: right;
-            align-items: flex-end;
-        }
-
-        .direction-label {
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            color: #94a3b8;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            margin-bottom: 4px;
-            font-weight: 700;
-        }
-
-        .airport-code {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: #ffffff;
-            line-height: 1.1;
-        }
-
-        .city-name {
-            font-size: 0.82rem;
-            color: #cbd5e1;
-            margin-bottom: 6px;
-        }
-
-        .flight-time {
-            font-size: 1.05rem;
-            font-weight: 800;
-            color: #38bdf8;
-        }
-
-        .flight-date {
-            font-size: 0.76rem;
-            color: #94a3b8;
-            font-weight: 600;
-        }
-
-        .flight-path {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-width: 110px;
-        }
-
-        .duration-text {
-            font-size: 0.75rem;
-            font-weight: 700;
-            color: #e2e8f0;
-            margin-bottom: 6px;
-        }
-
-        .path-line {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-
-        .path-line::before {
-            content: "";
-            height: 2px;
-            width: 100%;
-            background: repeating-linear-gradient(90deg, #64748b 0, #64748b 4px, transparent 4px, transparent 8px);
-            position: absolute;
-        }
-
-        .plane-icon-circle {
-            background: #1e293b;
-            border: 1.5px solid #38bdf8;
-            color: #38bdf8;
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 2;
-            font-size: 0.9rem;
-        }
-
-        .stops-badge {
-            margin-top: 6px;
-            font-size: 0.7rem;
-            font-weight: 700;
-            padding: 2px 8px;
-            border-radius: 12px;
-        }
-
-        .stops-nonstop {
-            background: rgba(16, 185, 129, 0.15);
-            color: #34d399;
-        }
-
-        .stops-withstop {
-            background: rgba(245, 158, 11, 0.15);
-            color: #fbbf24;
-        }
-
-        .fc-details-strip {
-            margin: 0 20px 14px;
-            padding: 10px 14px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
-            font-size: 0.78rem;
-        }
-
-        .baggage-group {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .bag-item {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            font-weight: 600;
-            color: #e2e8f0;
-        }
-
-        .bag-zero {
-            color: #f87171;
-        }
-
-        .fc-footer {
-            background: rgba(0, 0, 0, 0.35);
-            padding: 10px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.72rem;
-            color: #94a3b8;
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
-        }
-
-        .fc-footer strong {
-            color: #e2e8f0;
-        }
-
-        /* Action Buttons under each card */
-        .card-actions {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .btn-card-action {
-            flex: 1;
-            min-width: 110px;
-            padding: 10px 12px;
-            font-size: 0.8rem;
-        }
-
-        .download-btn {
-            background: rgba(59, 130, 246, 0.15);
-            color: #60a5fa;
-            border: 1px solid rgba(59, 130, 246, 0.35);
-        }
-
-        .share-btn {
-            background: rgba(168, 85, 247, 0.15);
-            color: #c084fc;
-            border: 1px solid rgba(168, 85, 247, 0.35);
-        }
-
-        .pay-btn {
-            background: linear-gradient(135deg, #059669, #10b981);
-            color: #fff;
-            font-weight: 800;
-            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
-        }
-
-        .svg-icon {
-            width: 15px;
-            height: 15px;
-            fill: currentColor;
-        }
-
-        /* Payment Modal */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(6px);
-            z-index: 999;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-        }
-
-        .modal-box {
-            background: #1e293b;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 20px;
-            max-width: 380px;
-            width: 100%;
-            padding: 24px;
-            text-align: center;
-            color: #fff;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
-        }
-
-        .modal-box h3 {
-            font-size: 1.15rem;
-            margin-bottom: 4px;
-        }
-
-        .modal-amount {
-            font-size: 1.8rem;
-            font-weight: 800;
-            color: #34d399;
-            margin: 10px 0;
-        }
-
-        .qr-wrapper {
-            background: #fff;
-            padding: 14px;
-            border-radius: 14px;
-            display: inline-block;
-            margin: 12px 0;
-        }
-
-        .upi-id-badge {
-            background: rgba(255, 255, 255, 0.08);
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-size: 0.82rem;
-            color: #cbd5e1;
-            margin-bottom: 16px;
-            display: inline-block;
-        }
-
-        .modal-btns {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .gpay-launch-btn {
-            background: linear-gradient(135deg, #2563eb, #10b981);
-            color: #fff;
-            padding: 13px;
-            border-radius: 12px;
-            text-decoration: none;
-            font-weight: 800;
-            font-size: 0.95rem;
-            display: block;
-        }
-
-        .close-modal-btn {
-            background: rgba(255, 255, 255, 0.1);
-            color: #cbd5e1;
-            border: none;
-            padding: 10px;
-            border-radius: 10px;
-            cursor: pointer;
-            font-weight: 600;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DiGi HuB - UPI Payment QR Generator</title>
+  <!-- QR Code Styling Library for Center Logo -->
+  <script type="text/javascript" src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
+  <style>
+    :root {
+      --bg-color: #0b0f19;
+      --card-bg: rgba(23, 32, 53, 0.85);
+      --text-color: #f8fafc;
+      --subtext-color: #94a3b8;
+      --input-bg: rgba(15, 23, 42, 0.8);
+      --border-color: rgba(255, 255, 255, 0.12);
+      --accent-blue: #3b82f6;
+      --accent-green: #10b981;
+      --accent-red: #ef4444;
+    }
+
+    body.light-mode {
+      --bg-color: #f1f5f9;
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --text-color: #0f172a;
+      --subtext-color: #475569;
+      --input-bg: #f8fafc;
+      --border-color: rgba(15, 23, 42, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 420px;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: 0.82rem;
+      color: var(--subtext-color);
+    }
+
+    .theme-btn {
+      background: var(--input-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-color);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .header img {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-blue);
+      margin-bottom: 8px;
+      object-fit: cover;
+    }
+
+    .header h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #3b82f6, #10b981);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header p {
+      font-size: 0.85rem;
+      color: var(--subtext-color);
+      margin-top: 2px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--subtext-color);
+      margin-bottom: 5px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--input-bg);
+      color: var(--text-color);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus {
+      border-color: var(--accent-blue);
+    }
+
+    .qr-wrapper {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 16px;
+      margin: 18px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: fit-content;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    #qr-canvas {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .qr-caption {
+      color: #0f172a;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: #fff;
+      text-align: center;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    .btn-pay {
+      background: linear-gradient(135deg, #10b981, #059669);
+      grid-column: span 2;
+      font-size: 1rem;
+    }
+
+    .btn-share {
+      background: var(--accent-blue);
+    }
+
+    .btn-download {
+      background: var(--accent-red);
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <div class="brand-box">
-            <img id="headerLogo" src="" alt="DiGi Travels Logo" class="brand-logo" crossorigin="anonymous">
-            <div class="brand-title">
-                <h1>DiGi Travels</h1>
-                <span>Flight Fare & Instant Booking</span>
-            </div>
-        </div>
-        <div class="header-right">
-            <div class="clock-box">
-                <div class="clock-time" id="liveTime">00:00:00</div>
-                <div class="clock-date" id="liveDate">Loading...</div>
-            </div>
-            <button class="theme-btn" id="themeToggle" title="Toggle Dark/Light Mode">☀️</button>
-        </div>
-    </header>
+<div class="card">
+  <div class="top-bar">
+    <span id="live-clock">--/--/---- | --:--:--</span>
+    <button class="theme-btn" id="theme-toggle" title="Theme Toggle">☀️</button>
+  </div>
 
-    <div class="container">
-        <!-- Customer Mode Banner -->
-        <div class="customer-banner" id="customerBanner">
-            <h2>✈️ നിങ്ങൾക്കായി തിരഞ്ഞെടുത്ത ഫ്ലൈറ്റ് നിരക്കുകൾ</h2>
-            <p>ഇഷ്ടമുള്ള ഫ്ലൈറ്റിന് താഴെയുള്ള <strong>Pay Now</strong> ബട്ടൺ അമർത്തി GPay / UPI വഴി നേരിട്ട് പണമടയ്ക്കാവുന്നതാണ്.</p>
-        </div>
+  <div class="header">
+    <img src="https://i.imgur.com/GLqbAYC.png" alt="DiGi HuB Logo">
+    <h1>DiGi HuB Payment</h1>
+    <p>സ്കാൻ ചെയ്ത് പണമടയ്ക്കുക (UPI Payment)</p>
+  </div>
 
-        <!-- Agent Input Panel (Hidden automatically when customer opens shared link) -->
-        <div class="input-panel" id="adminPanel">
-            <div class="input-header">
-                <h2>✈️ ഫ്ലൈറ്റ് വിവരങ്ങൾ ഇവിടെ പേസ്റ്റ് ചെയ്യുക (1 മുതൽ 5 വരെ ഫ്ലൈറ്റുകൾ)</h2>
-            </div>
+  <div class="form-group">
+    <label for="upi-id">UPI ID (ആവശ്യമെങ്കിൽ മാറ്റാവുന്നതാണ്)</label>
+    <input type="text" id="upi-id" value="918289828115@federal" placeholder="Enter UPI ID">
+  </div>
 
-            <div class="upi-config-row">
-                <label for="upiInput">💳 UPI ID:</label>
-                <input type="text" id="upiInput" placeholder="നിങ്ങളുടെ UPI ID നൽകുക" onchange="saveUpiId()">
-            </div>
+  <div class="form-group">
+    <label for="payee-name">സ്ഥാപനത്തിന്റെ പേര് (Payee Name)</label>
+    <input type="text" id="payee-name" value="DiGi HuB" placeholder="Enter Name">
+  </div>
 
-            <textarea id="rawInput" placeholder="പോർട്ടലിൽ നിന്ന് കോപ്പി ചെയ്ത ഫ്ലൈറ്റ് വിവരങ്ങൾ ഇവിടെ പേസ്റ്റ് ചെയ്യുക..."></textarea>
+  <div class="form-group">
+    <label for="amount">തുക (Amount ₹ - നിർബന്ധമില്ല)</label>
+    <input type="number" id="amount" placeholder="ഉദാ: 500" min="1" step="any">
+  </div>
 
-            <div class="btn-group">
-                <button class="btn btn-primary" onclick="generateCards()">✨ കാർഡുകൾ നിർമ്മിക്കുക</button>
-                <button class="btn btn-link" id="copyLinkBtn" style="display:none;" onclick="createCustomerLink()">🔗 കസ്റ്റമർ പേയ്മെന്റ് ലിങ്ക് നിർമ്മിക്കുക</button>
-                <button class="btn btn-success" id="downloadAllBtn" style="display:none;" onclick="downloadAllCards()">📥 എല്ലാം PNG ഡൗൺലോഡ്</button>
-                <button class="btn btn-share-all" id="shareAllBtn" style="display:none;" onclick="shareAllCards()">📤 എല്ലാം ഷെയർ</button>
-                <button class="btn btn-danger" onclick="clearAll()">🗑️ ക്ലിയർ</button>
-            </div>
+  <div class="form-group">
+    <label for="note">കുറിപ്പ് (Note - നിർബന്ധമില്ല)</label>
+    <input type="text" id="note" placeholder="ഉദാ: Service Charge">
+  </div>
 
-            <!-- Generated Customer Link Box -->
-            <div class="share-link-box" id="shareLinkBox">
-                <input type="text" id="generatedUrl" readonly>
-                <button class="btn btn-success" onclick="copyShareUrl()">📋 ലിങ്ക് കോപ്പി</button>
-                <button class="btn btn-primary" onclick="shareUrlToWhatsApp()">📲 വാട്സാപ്പിൽ അയക്കുക</button>
-            </div>
-        </div>
+  <div class="qr-wrapper">
+    <div id="qr-canvas"></div>
+    <div class="qr-caption" id="display-upi">918289828115@federal</div>
+  </div>
 
-        <div id="cardsContainer" class="cards-grid"></div>
-    </div>
+  <div class="btn-group">
+    <a id="pay-now-btn" href="#" class="btn btn-pay">Pay via UPI App</a>
+    <button id="share-btn" class="btn btn-share">ലിങ്ക് ഷെയർ ചെയ്യുക</button>
+    <button id="download-btn" class="btn btn-download">QR ഡൗൺലോഡ്</button>
+  </div>
+</div>
 
-    <!-- UPI Payment Modal (QR Code + Direct GPay/UPI App Launch) -->
-    <div class="modal-overlay" id="payModal" onclick="closePayModal(event)">
-        <div class="modal-box" onclick="event.stopPropagation()">
-            <h3 id="modalFlightTitle">DiGi Travels Payment</h3>
-            <p style="font-size:0.78rem; color:#94a3b8;" id="modalSectorText">Flight Booking</p>
-            <div class="modal-amount" id="modalAmountDisplay">₹ 0</div>
-            <div class="qr-wrapper" id="qrcodeContainer"></div>
-            <div><span class="upi-id-badge" id="modalUpiDisplay">UPI: -</span></div>
-            <div class="modal-btns">
-                <a href="#" id="directUpiLink" class="gpay-launch-btn">📱 GPay / PhonePe / Paytm തുറക്കുക</a>
-                <button class="close-modal-btn" onclick="document.getElementById('payModal').style.display='none'">അടയ്ക്കുക (Close)</button>
-            </div>
-        </div>
-    </div>
+<script>
+  const logoUrl = "https://i.imgur.com/GLqbAYC.png";
+  const upiInput = document.getElementById("upi-id");
+  const nameInput = document.getElementById("payee-name");
+  const amountInput = document.getElementById("amount");
+  const noteInput = document.getElementById("note");
+  const displayUpi = document.getElementById("display-upi");
+  const payNowBtn = document.getElementById("pay-now-btn");
+  const shareBtn = document.getElementById("share-btn");
+  const downloadBtn = document.getElementById("download-btn");
+  const themeToggle = document.getElementById("theme-toggle");
 
-    <script>
-        const CONFIG = {
-            agencyName: "DiGi Travels",
-            logoUrl: "https://i.imgur.com/GLqbAYC.png",
-            contactName: "HABEEB RAHMAN CHEKIDAPPURATH",
-            phone: "8289828115",
-            email: "digihubtravels@gmail.com",
-            defaultUpiId: "8289828115@oksbi"
-        };
+  // Initialize QRCodeStyling with Center Logo
+  const qrCode = new QRCodeStyling({
+    width: 220,
+    height: 220,
+    type: "canvas",
+    data: "upi://pay?pa=918289828115@federal&pn=DiGi%20HuB&cu=INR",
+    image: logoUrl,
+    dotsOptions: {
+      color: "#0f172a",
+      type: "rounded"
+    },
+    cornersSquareOptions: {
+      color: "#1d4ed8",
+      type: "extra-rounded"
+    },
+    cornersDotOptions: {
+      color: "#059669",
+      type: "dot"
+    },
+    backgroundOptions: {
+      color: "#ffffff",
+    },
+    imageOptions: {
+      crossOrigin: "anonymous",
+      margin: 4,
+      imageSize: 0.35
+    }
+  });
 
-        document.getElementById('headerLogo').src = CONFIG.logoUrl;
+  qrCode.append(document.getElementById("qr-canvas"));
 
-        const upiField = document.getElementById('upiInput');
-        upiField.value = localStorage.getItem('digitravels_upi') || CONFIG.defaultUpiId;
+  function buildUpiUrl() {
+    const pa = upiInput.value.trim() || "918289828115@federal";
+    const pn = encodeURIComponent(nameInput.value.trim() || "DiGi HuB");
+    const am = amountInput.value.trim();
+    const tn = encodeURIComponent(noteInput.value.trim());
 
-        function saveUpiId() {
-            localStorage.setItem('digitravels_upi', upiField.value.trim());
-        }
+    let url = `upi://pay?pa=${pa}&pn=${pn}&cu=INR`;
+    if (am && parseFloat(am) > 0) {
+      url += `&am=${parseFloat(am).toFixed(2)}`;
+    }
+    if (tn) {
+      url += `&tn=${tn}`;
+    }
+    return { url, pa };
+  }
 
-        function updateClock() {
-            const now = new Date();
-            document.getElementById('liveTime').textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-            document.getElementById('liveDate').textContent = now.toLocaleDateString('en-GB', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
-        }
-        setInterval(updateClock, 1000);
-        updateClock();
+  function updateQR() {
+    const { url, pa } = buildUpiUrl();
+    displayUpi.textContent = pa;
+    payNowBtn.href = url;
+    qrCode.update({
+      data: url
+    });
+  }
 
-        const themeBtn = document.getElementById('themeToggle');
-        themeBtn.addEventListener('click', () => {
-            document.body.classList.toggle('light-mode');
-            themeBtn.textContent = document.body.classList.contains('light-mode') ? '🌙' : '☀️';
+  [upiInput, nameInput, amountInput, noteInput].forEach(el => {
+    el.addEventListener("input", updateQR);
+  });
+
+  // Download QR with Logo
+  downloadBtn.addEventListener("click", () => {
+    qrCode.download({ name: "DiGiHuB_UPI_QR", extension: "png" });
+  });
+
+  // Share UPI Details / Link
+  shareBtn.addEventListener("click", async () => {
+    const { url, pa } = buildUpiUrl();
+    const am = amountInput.value.trim();
+    const shareText = `DiGi HuB Payment\nUPI ID: ${pa}${am ? `\nAmount: ₹${am}` : ""}\nPay Link: ${url}`;
+
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: "DiGi HuB UPI Payment",
+          text: shareText
         });
+      } catch (err) {}
+    } else {
+      navigator.clipboard.writeText(shareText);
+      alert("പേയ്‌മെന്റ് വിവരങ്ങൾ കോപ്പി ചെയ്തിട്ടുണ്ട്!");
+    }
+  });
 
-        let currentParsedFlights = [];
-        let isCustomerView = false;
+  // Theme Toggle (Symbol Only)
+  themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("light-mode");
+    themeToggle.textContent = document.body.classList.contains("light-mode") ? "🌙" : "☀️";
+  });
 
-        function parseAirport(str) {
-            const clean = str.replace(/\(\[object Object\]\)/gi, '').replace(/\*/g, '').trim();
-            const match = clean.match(/^(.*?)\s*\(([A-Z]{3})\)/i);
-            if (match) {
-                return { city: match[1].trim(), code: match[2].toUpperCase() };
-            }
-            return { city: clean, code: clean.substring(0, 3).toUpperCase() };
-        }
+  // Live Clock & Date
+  function updateClock() {
+    const now = new Date();
+    const dateStr = now.toLocaleDateString("en-GB");
+    const timeStr = now.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    document.getElementById("live-clock").textContent = `${dateStr} | ${timeStr}`;
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
+  updateQR();
+</script>
 
-        function parseDateTime(str) {
-            const clean = str.replace(/\*/g, '').trim();
-            const match = clean.match(/^(.*?)\s+(\d{2}:\d{2})$/);
-            if (match) {
-                return { date: match[1].trim(), time: match[2].trim() };
-            }
-            return { date: clean, time: '' };
-        }
-
-        function extractNumericAmount(priceStr) {
-            const num = priceStr.replace(/[^0-9.]/g, '');
-            return num || "0";
-        }
-
-        function generateCards() {
-            const raw = document.getElementById('rawInput').value.trim();
-            if (!raw) {
-                alert("ദയവായി ഫ്ലൈറ്റ് വിവരങ്ങൾ പേസ്റ്റ് ചെയ്യുക!");
-                return;
-            }
-
-            let paxInfo = "1 Adult • Economy";
-            const paxMatch = raw.match(/(\d+\s*Adult[^\n]*)/i);
-            const classMatch = raw.match(/\b(Economy|Business|First Class|Premium Economy)\b/i);
-            if (paxMatch && classMatch) {
-                paxInfo = `${paxMatch[1].trim()} • ${classMatch[1].trim()}`;
-            }
-
-            const phoneMatch = raw.match(/Contact\s*:\s*([0-9+\-\s]+)/i);
-            const phoneNum = phoneMatch ? phoneMatch[1].trim() : CONFIG.phone;
-
-            const flightBlocks = raw.split(/(?=\n\s*\d+\.\s*(?:✈️)?\s*[A-Za-z])/g).filter(block => /^\s*\d+\./.test(block));
-
-            if (flightBlocks.length === 0) {
-                alert("ഫ്ലൈറ്റ് വിവരങ്ങൾ തിരിച്ചറിയാൻ സാധിച്ചില്ല.");
-                return;
-            }
-
-            const blocksToRender = flightBlocks.slice(0, 5);
-            const parsedList = [];
-
-            blocksToRender.forEach((block) => {
-                const lines = block.split('\n').map(l => l.trim()).filter(Boolean);
-                const headerLine = lines[0].replace(/^\d+\.\s*(?:✈️)?\s*/, '').replace(/\*/g, '');
-                const colonIdx = headerLine.indexOf(':');
-                let airlineFull = headerLine;
-                let sectorPart = "";
-
-                if (colonIdx !== -1) {
-                    airlineFull = headerLine.substring(0, colonIdx).trim();
-                    sectorPart = headerLine.substring(colonIdx + 1).trim();
-                }
-
-                let airlineName = airlineFull;
-                let flightCode = "";
-                const codeMatch = airlineFull.match(/^(.*?)\s*\(([^)]+)\)$/);
-                if (codeMatch) {
-                    airlineName = codeMatch[1].trim();
-                    flightCode = codeMatch[2].trim();
-                }
-
-                const sectors = sectorPart.split(/\s*-\s*/);
-                const origin = parseAirport(sectors[0] || "Origin");
-                const dest = parseAirport(sectors[1] || "Destination");
-
-                let dep = { date: '', time: '' };
-                let arr = { date: '', time: '' };
-                let duration = '';
-                let stops = 'Non Stop';
-                let cabinBag = '7 KG';
-                let checkInBag = '0 KG';
-                let price = '';
-
-                lines.slice(1).forEach(line => {
-                    const cleanLine = line.replace(/\*/g, '').trim();
-                    if (/^Departure:/i.test(cleanLine)) {
-                        dep = parseDateTime(cleanLine.replace(/^Departure:/i, ''));
-                    } else if (/^Arrival:/i.test(cleanLine)) {
-                        arr = parseDateTime(cleanLine.replace(/^Arrival:/i, ''));
-                    } else if (/Stop/i.test(cleanLine) && /\d+\s*h/i.test(cleanLine)) {
-                        const parts = cleanLine.split('/');
-                        duration = parts[0] ? parts[0].trim() : '';
-                        stops = parts[1] ? parts[1].trim() : 'Non Stop';
-                    } else if (/Baggage/i.test(cleanLine)) {
-                        const bagMatch = cleanLine.match(/Baggage\s*([^|]+)\|?\s*(.*)/i);
-                        if (bagMatch) {
-                            cabinBag = bagMatch[1].trim();
-                            checkInBag = bagMatch[2] ? bagMatch[2].trim() : '0KGS';
-                        }
-                    } else if (/^Price:/i.test(cleanLine)) {
-                        price = cleanLine.replace(/^Price:/i, '').trim();
-                    }
-                });
-
-                parsedList.push({
-                    airlineName,
-                    flightCode,
-                    origin,
-                    dest,
-                    dep,
-                    arr,
-                    duration,
-                    stops,
-                    cabinBag,
-                    checkInBag,
-                    price,
-                    paxInfo,
-                    phoneNum
-                });
-            });
-
-            currentParsedFlights = parsedList;
-            renderFlightCards(parsedList, upiField.value.trim());
-        }
-
-        function renderFlightCards(flights, activeUpiId) {
-            const container = document.getElementById('cardsContainer');
-            container.innerHTML = '';
-
-            flights.forEach((f, index) => {
-                const isZeroCheckIn = /^0\s*KG/i.test(f.checkInBag);
-                const isNonStop = /non\s*stop/i.test(f.stops);
-                const cardId = `flight-card-${index + 1}`;
-                const numericPrice = extractNumericAmount(f.price);
-                const sectorLabel = `${f.origin.code}-${f.dest.code}`;
-
-                const cardHTML = `
-                    <div class="card-wrapper">
-                        <div class="flight-card" id="${cardId}">
-                            <div class="card-top-bar"></div>
-                            <div class="fc-header">
-                                <div class="fc-brand">
-                                    <img src="${CONFIG.logoUrl}" class="fc-logo" crossorigin="anonymous" alt="Logo">
-                                    <div>
-                                        <div class="fc-brand-name">${CONFIG.agencyName}</div>
-                                        <div class="fc-brand-sub">Flight Fare Quotation • Option ${index + 1}</div>
-                                    </div>
-                                </div>
-                                <div class="fc-badge">${f.paxInfo}</div>
-                            </div>
-
-                            <div class="fc-airline-row">
-                                <div class="airline-info">
-                                    <span class="airline-name">${f.airlineName}</span>
-                                    ${f.flightCode ? `<span class="airline-pill">${f.flightCode}</span>` : ''}
-                                </div>
-                                <div class="price-tag">${f.price}</div>
-                            </div>
-
-                            <div class="fc-route">
-                                <div class="city-box">
-                                    <div class="direction-label">
-                                        <svg class="svg-icon" viewBox="0 0 24 24"><path d="M2.5 19h19v2h-19v-2zm19.57-9.36c-.21-.8-1.04-1.28-1.84-1.06L14.92 10l-6.9-6.43-1.93.51 4.14 7.17-4.97 1.33-1.97-1.54-1.45.39 1.82 3.16.77 1.33 1.6-.43 5.31-1.42 4.35-1.16L21 11.49c.81-.23 1.28-1.05 1.07-1.85z"/></svg>
-                                        DEPARTURE
-                                    </div>
-                                    <div class="airport-code">${f.origin.code}</div>
-                                    <div class="city-name">${f.origin.city}</div>
-                                    <div class="flight-time">${f.dep.time}</div>
-                                    <div class="flight-date">${f.dep.date}</div>
-                                </div>
-
-                                <div class="flight-path">
-                                    <div class="duration-text">${f.duration}</div>
-                                    <div class="path-line">
-                                        <div class="plane-icon-circle">✈️</div>
-                                    </div>
-                                    <div class="stops-badge ${isNonStop ? 'stops-nonstop' : 'stops-withstop'}">
-                                        ${f.stops}
-                                    </div>
-                                </div>
-
-                                <div class="city-box right">
-                                    <div class="direction-label">
-                                        ARRIVAL
-                                        <svg class="svg-icon" viewBox="0 0 24 24"><path d="M2.5 19h19v2h-19v-2zm7.18-5.73l4.35 1.16 5.31 1.42c.8.21 1.62-.26 1.84-1.06.21-.8-.26-1.62-1.06-1.84l-5.31-1.42-2.76-9.02L10.12 2v8.28L5.15 8.95l-.93-2.32-1.45-.39v5.17l1.6.43 5.31 1.43z"/></svg>
-                                    </div>
-                                    <div class="airport-code">${f.dest.code}</div>
-                                    <div class="city-name">${f.dest.city}</div>
-                                    <div class="flight-time">${f.arr.time}</div>
-                                    <div class="flight-date">${f.arr.date}</div>
-                                </div>
-                            </div>
-
-                            <div class="fc-details-strip">
-                                <div class="baggage-group">
-                                    <div class="bag-item">
-                                        <span>🎒 Cabin:</span>
-                                        <span style="color:#38bdf8;">${f.cabinBag}</span>
-                                    </div>
-                                    <div class="bag-item ${isZeroCheckIn ? 'bag-zero' : ''}">
-                                        <span>🧳 Check-in:</span>
-                                        <span>${isZeroCheckIn ? '0 KGS (No Check-in)' : f.checkInBag}</span>
-                                    </div>
-                                </div>
-                                <div class="pax-class">Inclusive of Taxes</div>
-                            </div>
-
-                            <div class="fc-footer">
-                                <div>📞 <strong>${f.phoneNum}</strong> | ${CONFIG.contactName}</div>
-                                <div>Subject to availability</div>
-                            </div>
-                        </div>
-
-                        <div class="card-actions">
-                            <button class="btn btn-card-action pay-btn" onclick="openPaymentModal('${f.airlineName} (${f.flightCode})', '${sectorLabel}', '${f.price}', '${numericPrice}', '${activeUpiId}')">
-                                💳 Pay ${f.price} (GPay / QR)
-                            </button>
-                            <button class="btn btn-card-action download-btn" onclick="downloadSingleCard('${cardId}', '${sectorLabel}-Option${index + 1}')">
-                                📸 PNG
-                            </button>
-                            ${!isCustomerView ? `
-                            <button class="btn btn-card-action share-btn" onclick="shareSingleCard('${cardId}', '${sectorLabel}-Option${index + 1}')">
-                                📤 ഷെയർ
-                            </button>` : ''}
-                        </div>
-                    </div>
-                `;
-
-                container.insertAdjacentHTML('beforeend', cardHTML);
-            });
-
-            if (!isCustomerView && flights.length > 0) {
-                document.getElementById('copyLinkBtn').style.display = 'inline-flex';
-                document.getElementById('downloadAllBtn').style.display = 'inline-flex';
-                document.getElementById('shareAllBtn').style.display = 'inline-flex';
-            }
-        }
-
-        function openPaymentModal(flightTitle, sector, displayPrice, numericAmount, upiId) {
-            const finalUpi = upiId || upiField.value.trim() || CONFIG.defaultUpiId;
-            if (!finalUpi) {
-                alert("UPI ID നൽകിയിട്ടില്ല!");
-                return;
-            }
-
-            const note = encodeURIComponent(`Flight ${sector} - ${CONFIG.agencyName}`);
-            const payeeName = encodeURIComponent(CONFIG.agencyName);
-            const upiUri = `upi://pay?pa=${encodeURIComponent(finalUpi)}&pn=${payeeName}&am=${numericAmount}&cu=INR&tn=${note}`;
-
-            document.getElementById('modalFlightTitle').textContent = flightTitle;
-            document.getElementById('modalSectorText').textContent = `Sector: ${sector}`;
-            document.getElementById('modalAmountDisplay').textContent = displayPrice;
-            document.getElementById('modalUpiDisplay').textContent = `UPI ID: ${finalUpi}`;
-            document.getElementById('directUpiLink').href = upiUri;
-
-            const qrBox = document.getElementById('qrcodeContainer');
-            qrBox.innerHTML = '';
-            new QRCode(qrBox, {
-                text: upiUri,
-                width: 190,
-                height: 190,
-                colorDark: "#0f172a",
-                colorLight: "#ffffff",
-                correctLevel: QRCode.CorrectLevel.M
-            });
-
-            document.getElementById('payModal').style.display = 'flex';
-        }
-
-        function closePayModal(e) {
-            if (e.target.id === 'payModal') {
-                document.getElementById('payModal').style.display = 'none';
-            }
-        }
-
-        function createCustomerLink() {
-            if (currentParsedFlights.length === 0) return;
-
-            const payload = {
-                u: upiField.value.trim() || CONFIG.defaultUpiId,
-                f: currentParsedFlights
-            };
-
-            const jsonStr = JSON.stringify(payload);
-            const encoded = btoa(unescape(encodeURIComponent(jsonStr)));
-            const baseUrl = window.location.href.split('#')[0].split('?')[0];
-            const shareUrl = `${baseUrl}#q=${encoded}`;
-
-            document.getElementById('generatedUrl').value = shareUrl;
-            document.getElementById('shareLinkBox').style.display = 'flex';
-        }
-
-        function copyShareUrl() {
-            const urlInput = document.getElementById('generatedUrl');
-            urlInput.select();
-            navigator.clipboard.writeText(urlInput.value);
-            alert("കസ്റ്റമർ പേയ്മെന്റ് ലിങ്ക് കോപ്പി ചെയ്തു!");
-        }
-
-        function shareUrlToWhatsApp() {
-            const url = document.getElementById('generatedUrl').value;
-            const msg = encodeURIComponent(`✈️ *DiGi Travels - Flight Quotation*\n\nനിങ്ങളുടെ യാത്രയ്ക്കുള്ള ഫ്ലൈറ്റ് നിരക്കുകളും പേയ്മെന്റ് ഓപ്ഷനും താഴെ കാണുന്ന ലിങ്കിൽ ലഭ്യമാണ്:\n${url}`);
-            window.open(`https://wa.me/?text=${msg}`, '_blank');
-        }
-
-        function loadFromHash() {
-            const hash = window.location.hash;
-            if (hash && hash.startsWith('#q=')) {
-                try {
-                    const encoded = hash.substring(3);
-                    const jsonStr = decodeURIComponent(escape(atob(encoded)));
-                    const payload = JSON.parse(jsonStr);
-
-                    if (payload && Array.isArray(payload.f) && payload.f.length > 0) {
-                        isCustomerView = true;
-                        document.getElementById('adminPanel').style.display = 'none';
-                        document.getElementById('customerBanner').style.display = 'block';
-                        currentParsedFlights = payload.f;
-                        renderFlightCards(payload.f, payload.u);
-                    }
-                } catch (e) {
-                    console.error("Invalid quote link data", e);
-                }
-            }
-        }
-
-        window.addEventListener('DOMContentLoaded', loadFromHash);
-        window.addEventListener('hashchange', loadFromHash);
-
-        async function cardToBlob(elementId) {
-            const card = document.getElementById(elementId);
-            const canvas = await html2canvas(card, {
-                scale: 3,
-                useCORS: true,
-                backgroundColor: null
-            });
-            return new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-        }
-
-        async function downloadSingleCard(elementId, fileName) {
-            try {
-                const blob = await cardToBlob(elementId);
-                const link = document.createElement('a');
-                link.download = `DiGi-Travels-${fileName}.png`;
-                link.href = URL.createObjectURL(blob);
-                link.click();
-                URL.revokeObjectURL(link.href);
-            } catch (err) {
-                alert("ഡൗൺലോഡ് പരാജയപ്പെട്ടു: " + err.message);
-            }
-        }
-
-        async function shareSingleCard(elementId, fileName) {
-            try {
-                const blob = await cardToBlob(elementId);
-                const file = new File([blob], `DiGi-Travels-${fileName}.png`, { type: 'image/png' });
-
-                if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                    await navigator.share({
-                        files: [file],
-                        title: 'DiGi Travels Flight Quote'
-                    });
-                } else {
-                    alert("ഈ ബ്രൗസറിൽ നേരിട്ട് ഇമേജ് ഷെയർ ചെയ്യാൻ കഴിയില്ല. PNG ഡൗൺലോഡ് ചെയ്ത് അയക്കുക.");
-                }
-            } catch (err) {
-                if (err.name !== 'AbortError') alert("പിശക്: " + err.message);
-            }
-        }
-
-        async function downloadAllCards() {
-            const cards = document.querySelectorAll('.flight-card');
-            for (let i = 0; i < cards.length; i++) {
-                await downloadSingleCard(cards[i].id, `Quote-${i + 1}`);
-                await new Promise(r => setTimeout(r, 500));
-            }
-        }
-
-        async function shareAllCards() {
-            const cards = document.querySelectorAll('.flight-card');
-            const files = [];
-            for (let i = 0; i < cards.length; i++) {
-                const blob = await cardToBlob(cards[i].id);
-                files.push(new File([blob], `DiGi-Travels-Quote-${i + 1}.png`, { type: 'image/png' }));
-            }
-
-            if (navigator.canShare && navigator.canShare({ files: files })) {
-                try {
-                    await navigator.share({
-                        files: files,
-                        title: 'DiGi Travels Flight Quotations'
-                    });
-                } catch (err) {
-                    if (err.name !== 'AbortError') alert("പിശക്: " + err.message);
-                }
-            } else {
-                alert("ഒന്നിലധികം ചിത്രങ്ങൾ ഒന്നിച്ച് ഷെയർ ചെയ്യുന്നത് ഈ ബ്രൗസർ പിന്തുണയ്ക്കുന്നില്ല.");
-            }
-        }
-
-        function clearAll() {
-            document.getElementById('rawInput').value = '';
-            document.getElementById('cardsContainer').innerHTML = '';
-            document.getElementById('copyLinkBtn').style.display = 'none';
-            document.getElementById('downloadAllBtn').style.display = 'none';
-            document.getElementById('shareAllBtn').style.display = 'none';
-            document.getElementById('shareLinkBox').style.display = 'none';
-            currentParsedFlights = [];
-            history.replaceState(null, null, ' ');
-        }
-    </script>
 </body>
 </html>

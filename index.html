@@ -18,6 +18,8 @@
             --accent-green: #10b981;
             --accent-red: #ef4444;
             --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            --card-bg-gradient: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+            --card-top-bar: linear-gradient(90deg, #3b82f6, #10b981, #f59e0b);
         }
 
         body.light-mode {
@@ -27,6 +29,27 @@
             --text-primary: #0f172a;
             --text-secondary: #475569;
             --card-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
+        }
+
+        /* Dynamic Filter Glass Theme Accents */
+        body.filter-theme-price {
+            --card-bg-gradient: linear-gradient(145deg, #091e2c 0%, #0f3642 100%);
+            --card-top-bar: linear-gradient(90deg, #10b981, #34d399, #06b6d4);
+        }
+
+        body.filter-theme-stops {
+            --card-bg-gradient: linear-gradient(145deg, #161332 0%, #262054 100%);
+            --card-top-bar: linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899);
+        }
+
+        body.filter-theme-time {
+            --card-bg-gradient: linear-gradient(145deg, #1f1629 0%, #381e42 100%);
+            --card-top-bar: linear-gradient(90deg, #f59e0b, #f97316, #ef4444);
+        }
+
+        body.filter-theme-airline {
+            --card-bg-gradient: linear-gradient(145deg, #0c192e 0%, #172e54 100%);
+            --card-top-bar: linear-gradient(90deg, #3b82f6, #38bdf8, #818cf8);
         }
 
         * {
@@ -40,7 +63,7 @@
             background-color: var(--bg-main);
             color: var(--text-primary);
             min-height: 100vh;
-            transition: background-color 0.3s, color 0.3s;
+            transition: background-color 0.4s ease, color 0.4s ease;
             padding-bottom: 60px;
         }
 
@@ -48,6 +71,7 @@
         header {
             background: var(--bg-glass);
             backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border-glass);
             padding: 14px 24px;
             display: flex;
@@ -133,6 +157,8 @@
         /* Admin Input Panel (Hidden in Customer View) */
         .input-panel {
             background: var(--bg-glass);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border: 1px solid var(--border-glass);
             border-radius: 16px;
             padding: 20px;
@@ -276,10 +302,12 @@
             font-size: 0.8rem;
         }
 
-        /* Customer Banner (Shown only when customer opens shared link) */
+        /* Customer Banner */
         .customer-banner {
             display: none;
             background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(16, 185, 129, 0.2));
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(59, 130, 246, 0.35);
             border-radius: 14px;
             padding: 14px 20px;
@@ -298,7 +326,120 @@
             color: var(--text-secondary);
         }
 
-        /* Cards Grid */
+        /* Glassmorphism Filter Section */
+        .filter-section {
+            display: none;
+            background: var(--bg-glass);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-glass);
+            border-radius: 18px;
+            padding: 18px 20px;
+            margin-bottom: 26px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.4s ease;
+        }
+
+        .filter-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-title {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: 0.4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-count-badge {
+            background: rgba(16, 185, 129, 0.18);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.74rem;
+            font-weight: 700;
+        }
+
+        .reset-filters-btn {
+            background: rgba(239, 68, 68, 0.14);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .reset-filters-btn:hover {
+            background: rgba(239, 68, 68, 0.25);
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+        }
+
+        .filter-block {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            padding: 10px 12px;
+        }
+
+        .filter-block-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-glass);
+            color: var(--text-primary);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .filter-btn:hover {
+            background: rgba(59, 130, 246, 0.22);
+            border-color: var(--accent-blue);
+            transform: translateY(-1px);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #2563eb, #10b981);
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+            transform: scale(1.03);
+        }
+
+        /* Cards Grid & Smooth Theme Transition Animations */
         .cards-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
@@ -311,26 +452,60 @@
             }
         }
 
+        @keyframes cardSlideMorph {
+            0% {
+                opacity: 0;
+                transform: translateY(18px) scale(0.97);
+                filter: blur(4px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
         .card-wrapper {
             display: flex;
             flex-direction: column;
             gap: 10px;
+            animation: cardSlideMorph 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .empty-filter-msg {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            border: 1px dashed var(--border-glass);
+            border-radius: 16px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 600;
         }
 
         /* Flight Card */
         .flight-card {
-            background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+            background: var(--card-bg-gradient);
             border-radius: 18px;
             overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
             color: #ffffff;
+            transition: background 0.5s ease, transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .flight-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 42px rgba(0, 0, 0, 0.55);
         }
 
         .card-top-bar {
             height: 6px;
             width: 100%;
-            background: linear-gradient(90deg, #3b82f6, #10b981, #f59e0b);
+            background: var(--card-top-bar);
+            transition: background 0.5s ease;
         }
 
         .fc-header {
@@ -854,7 +1029,7 @@
         <!-- Customer Mode Banner -->
         <div class="customer-banner" id="customerBanner">
             <h2>✈️ Selected Flight Fares for You</h2>
-            <p>Click the <strong>Pay Now</strong> button below your preferred flight to pay directly via GPay / UPI.</p>
+            <p>Filter flights below and click <strong>Pay</strong> to book directly via GPay / UPI.</p>
         </div>
 
         <!-- Agent Input Panel (Hidden automatically when customer opens shared link) -->
@@ -883,6 +1058,64 @@
                 <input type="text" id="generatedUrl" readonly>
                 <button class="btn btn-success" onclick="copyShareUrl()">📋 Copy Link</button>
                 <button class="btn btn-primary" onclick="shareUrlToWhatsApp()">📲 Send via WhatsApp</button>
+            </div>
+        </div>
+
+        <!-- Glassmorphic Interactive Filter Section -->
+        <div class="filter-section" id="filterSection">
+            <div class="filter-header-row">
+                <div class="filter-title">
+                    🎛️ Filter & Sort Flights
+                    <span class="filter-count-badge" id="filterCountBadge">0 Flights</span>
+                </div>
+                <button class="reset-filters-btn" onclick="resetAllFilters()">↺ Reset Filters</button>
+            </div>
+
+            <div class="filter-grid">
+                <div class="filter-block">
+                    <div class="filter-block-label">💰 Sort by Price</div>
+                    <div class="filter-group" id="group-sort">
+                        <button class="filter-btn active" data-val="all" onclick="applySort('all', this)">Default</button>
+                        <button class="filter-btn" data-val="price-asc" onclick="applySort('price-asc', this)">Lowest Price</button>
+                        <button class="filter-btn" data-val="price-desc" onclick="applySort('price-desc', this)">Highest Price</button>
+                    </div>
+                </div>
+
+                <div class="filter-block">
+                    <div class="filter-block-label">🛑 Stops</div>
+                    <div class="filter-group" id="group-stops">
+                        <button class="filter-btn active" data-val="all" onclick="applyStopsFilter('all', this)">All Stops</button>
+                        <button class="filter-btn" data-val="nonstop" onclick="applyStopsFilter('nonstop', this)">Non Stop</button>
+                        <button class="filter-btn" data-val="1stop" onclick="applyStopsFilter('1stop', this)">1 Stop</button>
+                    </div>
+                </div>
+
+                <div class="filter-block">
+                    <div class="filter-block-label">🛫 Departure Time</div>
+                    <div class="filter-group" id="group-dep">
+                        <button class="filter-btn active" data-val="all" onclick="applyDepTimeFilter('all', this)">Any Time</button>
+                        <button class="filter-btn" data-val="morning" onclick="applyDepTimeFilter('morning', this)">Morning (00-12)</button>
+                        <button class="filter-btn" data-val="afternoon" onclick="applyDepTimeFilter('afternoon', this)">Afternoon (12-18)</button>
+                        <button class="filter-btn" data-val="evening" onclick="applyDepTimeFilter('evening', this)">Evening (18-24)</button>
+                    </div>
+                </div>
+
+                <div class="filter-block">
+                    <div class="filter-block-label">🛬 Arrival Time</div>
+                    <div class="filter-group" id="group-arr">
+                        <button class="filter-btn active" data-val="all" onclick="applyArrTimeFilter('all', this)">Any Time</button>
+                        <button class="filter-btn" data-val="morning" onclick="applyArrTimeFilter('morning', this)">Morning (00-12)</button>
+                        <button class="filter-btn" data-val="afternoon" onclick="applyArrTimeFilter('afternoon', this)">Afternoon (12-18)</button>
+                        <button class="filter-btn" data-val="evening" onclick="applyArrTimeFilter('evening', this)">Evening (18-24)</button>
+                    </div>
+                </div>
+
+                <div class="filter-block" style="grid-column: 1 / -1;">
+                    <div class="filter-block-label">✈️ Airlines</div>
+                    <div class="filter-group" id="filter-airlines">
+                        <button class="filter-btn active" data-val="all" onclick="applyAirlineFilter('all', this)">All Airlines</button>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -954,7 +1187,7 @@
             upiField.value = val;
             localStorage.setItem('digitravels_federal_upi', val);
             if (currentParsedFlights.length > 0) {
-                renderFlightCards(currentParsedFlights, val);
+                renderFlightCards(filteredFlights, val);
             }
         }
 
@@ -975,8 +1208,15 @@
         });
 
         let currentParsedFlights = [];
+        let filteredFlights = [];
         let isCustomerView = false;
         let currentModalState = { sector: "", numericAmount: "0" };
+
+        let activeSort = 'all';
+        let activeStops = 'all';
+        let activeDepTime = 'all';
+        let activeArrTime = 'all';
+        let activeAirline = 'all';
 
         function parseAirport(str) {
             const clean = str.replace(/\(\[object Object\]\)/gi, '').replace(/\*/g, '').trim();
@@ -1033,7 +1273,6 @@
                 return;
             }
 
-            // Unlimited: renders every pasted flight block
             const parsedList = [];
 
             flightBlocks.forEach((block) => {
@@ -1067,6 +1306,7 @@
                 let cabinBag = '7 KG';
                 let checkInBag = '0 KG';
                 let price = '';
+                let numericPrice = 0;
 
                 lines.slice(1).forEach(line => {
                     const cleanLine = line.replace(/\*/g, '').trim();
@@ -1086,6 +1326,7 @@
                         }
                     } else if (/^Price:/i.test(cleanLine)) {
                         price = cleanLine.replace(/^Price:/i, '').trim();
+                        numericPrice = parseFloat(extractNumericAmount(price)) || 0;
                     }
                 });
 
@@ -1101,24 +1342,144 @@
                     cabinBag,
                     checkInBag,
                     price,
+                    numericPrice,
                     paxInfo,
                     phoneNum
                 });
             });
 
             currentParsedFlights = parsedList;
-            renderFlightCards(parsedList, upiField.value.trim() || CONFIG.defaultUpiId);
+            filteredFlights = [...parsedList];
+            document.getElementById('filterSection').style.display = 'block';
+            buildAirlineFilterButtons();
+            resetAllFilters();
+        }
+
+        function buildAirlineFilterButtons() {
+            const airlineContainer = document.getElementById('filter-airlines');
+            airlineContainer.innerHTML = `<button class="filter-btn active" data-val="all" onclick="applyAirlineFilter('all', this)">All Airlines</button>`;
+
+            const uniqueAirlines = [...new Set(currentParsedFlights.map(f => f.airlineName))];
+            uniqueAirlines.forEach(airline => {
+                const btn = document.createElement('button');
+                btn.className = 'filter-btn';
+                btn.setAttribute('data-val', airline);
+                btn.textContent = airline;
+                btn.onclick = function() { applyAirlineFilter(airline, this); };
+                airlineContainer.appendChild(btn);
+            });
+        }
+
+        function switchFilterTheme(themeClass) {
+            document.body.classList.remove('filter-theme-price', 'filter-theme-stops', 'filter-theme-time', 'filter-theme-airline');
+            if (themeClass) {
+                document.body.classList.add(themeClass);
+            }
+        }
+
+        function resetAllFilters() {
+            activeSort = 'all';
+            activeStops = 'all';
+            activeDepTime = 'all';
+            activeArrTime = 'all';
+            activeAirline = 'all';
+
+            document.querySelectorAll('.filter-section .filter-group').forEach(group => {
+                group.querySelectorAll('.filter-btn').forEach((btn, idx) => {
+                    if (idx === 0) btn.classList.add('active');
+                    else btn.classList.remove('active');
+                });
+            });
+
+            switchFilterTheme('');
+            runCombinedFilters();
+        }
+
+        function applySort(type, btn) {
+            setActiveGroup(btn);
+            activeSort = type;
+            switchFilterTheme(type !== 'all' ? 'filter-theme-price' : '');
+            runCombinedFilters();
+        }
+
+        function applyStopsFilter(type, btn) {
+            setActiveGroup(btn);
+            activeStops = type;
+            switchFilterTheme(type !== 'all' ? 'filter-theme-stops' : '');
+            runCombinedFilters();
+        }
+
+        function applyDepTimeFilter(type, btn) {
+            setActiveGroup(btn);
+            activeDepTime = type;
+            switchFilterTheme(type !== 'all' ? 'filter-theme-time' : '');
+            runCombinedFilters();
+        }
+
+        function applyArrTimeFilter(type, btn) {
+            setActiveGroup(btn);
+            activeArrTime = type;
+            switchFilterTheme(type !== 'all' ? 'filter-theme-time' : '');
+            runCombinedFilters();
+        }
+
+        function applyAirlineFilter(name, btn) {
+            setActiveGroup(btn);
+            activeAirline = name;
+            switchFilterTheme(name !== 'all' ? 'filter-theme-airline' : '');
+            runCombinedFilters();
+        }
+
+        function setActiveGroup(clickedBtn) {
+            const parentGroup = clickedBtn.parentElement;
+            parentGroup.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            clickedBtn.classList.add('active');
+        }
+
+        function matchTimeSlot(timeStr, slot) {
+            if (slot === 'all') return true;
+            const hour = parseInt((timeStr || '0').split(':')[0], 10) || 0;
+            if (slot === 'morning') return hour >= 0 && hour < 12;
+            if (slot === 'afternoon') return hour >= 12 && hour < 18;
+            if (slot === 'evening') return hour >= 18 && hour <= 23;
+            return true;
+        }
+
+        function runCombinedFilters() {
+            filteredFlights = currentParsedFlights.filter(f => {
+                if (activeStops === 'nonstop' && !/non\s*stop/i.test(f.stops)) return false;
+                if (activeStops === '1stop' && !/1\s*stop/i.test(f.stops)) return false;
+                if (!matchTimeSlot(f.dep.time, activeDepTime)) return false;
+                if (!matchTimeSlot(f.arr.time, activeArrTime)) return false;
+                if (activeAirline !== 'all' && f.airlineName !== activeAirline) return false;
+                return true;
+            });
+
+            if (activeSort === 'price-asc') {
+                filteredFlights.sort((a, b) => (a.numericPrice || parseFloat(extractNumericAmount(a.price)) || 0) - (b.numericPrice || parseFloat(extractNumericAmount(b.price)) || 0));
+            } else if (activeSort === 'price-desc') {
+                filteredFlights.sort((a, b) => (b.numericPrice || parseFloat(extractNumericAmount(b.price)) || 0) - (a.numericPrice || parseFloat(extractNumericAmount(a.price)) || 0));
+            }
+
+            document.getElementById('filterCountBadge').textContent = `${filteredFlights.length} of ${currentParsedFlights.length} Flights`;
+            renderFlightCards(filteredFlights, upiField.value.trim() || CONFIG.defaultUpiId);
         }
 
         function renderFlightCards(flights, activeUpiId) {
             const container = document.getElementById('cardsContainer');
             container.innerHTML = '';
 
+            if (flights.length === 0 && currentParsedFlights.length > 0) {
+                container.innerHTML = `<div class="empty-filter-msg">No flights match the selected filters. Click <strong>Reset Filters</strong> above to view all options.</div>`;
+                return;
+            }
+
             flights.forEach((f, index) => {
                 const isZeroCheckIn = /^0\s*KG/i.test(f.checkInBag);
                 const isNonStop = /non\s*stop/i.test(f.stops);
                 const cardId = `flight-card-${index + 1}`;
                 const sectorLabel = `${f.origin.code}-${f.dest.code}`;
+                const delayStyle = `animation-delay: ${Math.min(index * 0.06, 0.4)}s;`;
 
                 const rateHtml = !isCustomerView
                     ? `<div class="price-tag editable-rate" id="price-display-${index}" onclick="enableRateEdit(${index})" title="Click to edit fare">
@@ -1128,7 +1489,7 @@
                     : `<div class="price-tag">${f.price}</div>`;
 
                 const cardHTML = `
-                    <div class="card-wrapper">
+                    <div class="card-wrapper" style="${delayStyle}">
                         <div class="flight-card" id="${cardId}">
                             <div class="card-top-bar"></div>
                             <div class="fc-header">
@@ -1234,7 +1595,7 @@
                 document.getElementById('portalBottomNote').style.display = 'block';
             }
 
-            if (!isCustomerView && flights.length > 0) {
+            if (!isCustomerView && currentParsedFlights.length > 0) {
                 document.getElementById('copyLinkBtn').style.display = 'inline-flex';
                 document.getElementById('downloadAllBtn').style.display = 'inline-flex';
                 document.getElementById('shareAllBtn').style.display = 'inline-flex';
@@ -1244,7 +1605,7 @@
         // Inline Rate Editor for Individual Flight Card
         function enableRateEdit(index) {
             if (isCustomerView) return;
-            const flight = currentParsedFlights[index];
+            const flight = filteredFlights[index];
             if (!flight) return;
 
             const numericVal = extractNumericAmount(flight.price);
@@ -1263,18 +1624,19 @@
             const inputEl = document.getElementById(`rate-input-${index}`);
             if (!inputEl) return;
             const newNum = inputEl.value.trim();
-            const flight = currentParsedFlights[index];
+            const flight = filteredFlights[index];
             if (flight && newNum && !isNaN(parseFloat(newNum))) {
                 flight.price = formatCurrencyDisplay(flight.price, newNum);
+                flight.numericPrice = parseFloat(newNum) || 0;
             }
-            renderFlightCards(currentParsedFlights, upiField.value.trim() || CONFIG.defaultUpiId);
+            renderFlightCards(filteredFlights, upiField.value.trim() || CONFIG.defaultUpiId);
         }
 
         // High-Resolution QR Instance with DiGi HuB Center Logo
         let hdQrInstance = null;
 
         function openPaymentModal(index) {
-            const f = currentParsedFlights[index];
+            const f = filteredFlights[index];
             if (!f) return;
 
             const sector = `${f.origin.code}-${f.dest.code}`;
@@ -1289,7 +1651,6 @@
             document.getElementById('modalUpiInput').value = activeUpi;
             document.getElementById('modalMobileInput').value = f.phoneNum || CONFIG.phone;
 
-            // Hide edit fields if opened in Customer View
             document.getElementById('modalEditFields').style.display = isCustomerView ? 'none' : 'grid';
 
             document.getElementById('payModal').style.display = 'flex';
@@ -1341,7 +1702,6 @@
             }, 50);
         }
 
-        // Download High-Resolution PNG of QR Card
         async function downloadHighResQR() {
             try {
                 const target = document.getElementById('qrExportCard');
@@ -1360,7 +1720,6 @@
             }
         }
 
-        // Share High-Resolution QR Card Image Directly
         async function shareHighResQR() {
             try {
                 const target = document.getElementById('qrExportCard');
@@ -1393,7 +1752,6 @@
             }
         }
 
-        // Build Shareable URL from Flight List
         function buildCustomerUrl(flightArray) {
             const payload = {
                 u: upiField.value.trim() || CONFIG.defaultUpiId,
@@ -1405,7 +1763,6 @@
             return `${baseUrl}#q=${encoded}`;
         }
 
-        // Share Link for ALL Flight Cards
         function createCustomerLink() {
             if (currentParsedFlights.length === 0) return;
             const shareUrl = buildCustomerUrl(currentParsedFlights);
@@ -1413,9 +1770,8 @@
             document.getElementById('shareLinkBox').style.display = 'flex';
         }
 
-        // Share Link for a SINGLE Selected Flight Card
         function createSingleCustomerLink(index) {
-            const selectedFlight = currentParsedFlights[index];
+            const selectedFlight = filteredFlights[index];
             if (!selectedFlight) return;
             const shareUrl = buildCustomerUrl([selectedFlight]);
             document.getElementById('generatedUrl').value = shareUrl;
@@ -1436,7 +1792,6 @@
             window.open(`https://wa.me/?text=${msg}`, '_blank');
         }
 
-        // Check on Page Load if opened via Customer Link (#q=...)
         window.addEventListener('DOMContentLoaded', () => {
             const hash = window.location.hash;
             if (hash && hash.startsWith('#q=')) {
@@ -1449,9 +1804,16 @@
                         isCustomerView = true;
                         document.getElementById('adminPanel').style.display = 'none';
                         document.getElementById('customerBanner').style.display = 'block';
+                        document.getElementById('filterSection').style.display = 'block';
                         upiField.value = payload.u || CONFIG.defaultUpiId;
-                        currentParsedFlights = payload.f;
-                        renderFlightCards(payload.f, payload.u || CONFIG.defaultUpiId);
+                        currentParsedFlights = payload.f.map(item => ({
+                            ...item,
+                            numericPrice: item.numericPrice || parseFloat(extractNumericAmount(item.price)) || 0
+                        }));
+                        filteredFlights = [...currentParsedFlights];
+                        buildAirlineFilterButtons();
+                        document.getElementById('filterCountBadge').textContent = `${filteredFlights.length} of ${currentParsedFlights.length} Flights`;
+                        renderFlightCards(filteredFlights, payload.u || CONFIG.defaultUpiId);
                     }
                 } catch (e) {
                     console.error("Invalid quote link data", e);
@@ -1459,7 +1821,6 @@
             }
         });
 
-        // PNG Capture & Share Functions
         async function cardToBlob(elementId) {
             const card = document.getElementById(elementId);
             const canvas = await html2canvas(card, {
@@ -1511,6 +1872,8 @@
 
         async function shareAllCards() {
             const cards = document.querySelectorAll('.flight-card');
+            if (cards.length === 0) return;
+
             const files = [];
             for (let i = 0; i < cards.length; i++) {
                 const blob = await cardToBlob(cards[i].id);
@@ -1539,7 +1902,10 @@
             document.getElementById('shareAllBtn').style.display = 'none';
             document.getElementById('shareLinkBox').style.display = 'none';
             document.getElementById('portalBottomNote').style.display = 'none';
+            document.getElementById('filterSection').style.display = 'none';
+            switchFilterTheme('');
             currentParsedFlights = [];
+            filteredFlights = [];
             history.replaceState(null, null, ' ');
         }
     </script>

@@ -311,7 +311,7 @@
             border: 1px solid rgba(59, 130, 246, 0.35);
             border-radius: 14px;
             padding: 14px 20px;
-            margin-bottom: 22px;
+            margin-bottom: 18px;
             text-align: center;
         }
 
@@ -326,117 +326,135 @@
             color: var(--text-secondary);
         }
 
-        /* Glassmorphism Filter Section */
-        .filter-section {
+        /* Compact Glassmorphic Icon Filter Strip */
+        .compact-filter-bar {
             display: none;
             background: var(--bg-glass);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid var(--border-glass);
-            border-radius: 18px;
-            padding: 18px 20px;
-            margin-bottom: 26px;
+            border-radius: 50px;
+            padding: 8px 14px;
+            margin-bottom: 22px;
             box-shadow: var(--card-shadow);
-            transition: all 0.4s ease;
-        }
-
-        .filter-header-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 14px;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .filter-title {
-            font-size: 0.9rem;
-            font-weight: 800;
-            color: var(--text-primary);
-            letter-spacing: 0.4px;
-            display: flex;
             align-items: center;
             gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            transition: all 0.35s ease;
         }
 
-        .filter-count-badge {
-            background: rgba(16, 185, 129, 0.18);
-            color: #34d399;
-            border: 1px solid rgba(16, 185, 129, 0.35);
-            padding: 3px 10px;
-            border-radius: 20px;
-            font-size: 0.74rem;
-            font-weight: 700;
+        .compact-filter-bar::-webkit-scrollbar {
+            display: none;
         }
 
-        .reset-filters-btn {
-            background: rgba(239, 68, 68, 0.14);
-            color: #f87171;
-            border: 1px solid rgba(239, 68, 68, 0.3);
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 0.74rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s;
+        @media (max-width: 680px) {
+            .compact-filter-bar {
+                border-radius: 16px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
         }
 
-        .reset-filters-btn:hover {
-            background: rgba(239, 68, 68, 0.25);
-        }
-
-        .filter-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 14px;
-        }
-
-        .filter-block {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--border-glass);
-            border-radius: 12px;
-            padding: 10px 12px;
-        }
-
-        .filter-block-label {
-            font-size: 0.72rem;
-            font-weight: 700;
-            color: var(--text-secondary);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 8px;
-        }
-
-        .filter-group {
-            display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-
-        .filter-btn {
+        .pill-chip {
             background: rgba(255, 255, 255, 0.06);
             border: 1px solid var(--border-glass);
             color: var(--text-primary);
             padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 600;
+            border-radius: 30px;
+            font-size: 0.76rem;
+            font-weight: 700;
             cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
             transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            user-select: none;
         }
 
-        .filter-btn:hover {
-            background: rgba(59, 130, 246, 0.22);
+        .pill-chip:hover {
+            background: rgba(59, 130, 246, 0.2);
             border-color: var(--accent-blue);
             transform: translateY(-1px);
         }
 
-        .filter-btn.active {
+        .pill-chip.active {
             background: linear-gradient(135deg, #2563eb, #10b981);
-            color: #fff;
+            color: #ffffff;
             border-color: transparent;
             box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
-            transform: scale(1.03);
+            transform: scale(1.04);
+        }
+
+        .pill-divider {
+            width: 1px;
+            height: 20px;
+            background: var(--border-glass);
+            flex-shrink: 0;
+        }
+
+        .airline-chip-select {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-glass);
+            color: var(--text-primary);
+            padding: 6px 10px;
+            border-radius: 30px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.25s ease;
+        }
+
+        .airline-chip-select.active {
+            background: linear-gradient(135deg, #2563eb, #10b981);
+            color: #ffffff;
+            border-color: transparent;
+        }
+
+        .airline-chip-select option {
+            background: #0f172a;
+            color: #f8fafc;
+        }
+
+        body.light-mode .airline-chip-select option {
+            background: #ffffff;
+            color: #0f172a;
+        }
+
+        .pill-count {
+            margin-left: auto;
+            background: rgba(16, 185, 129, 0.16);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .pill-reset {
+            background: rgba(239, 68, 68, 0.16);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-size: 0.85rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+
+        .pill-reset:hover {
+            background: rgba(239, 68, 68, 0.3);
+            transform: rotate(-90deg);
         }
 
         /* Cards Grid & Smooth Theme Transition Animations */
@@ -475,13 +493,13 @@
         .empty-filter-msg {
             grid-column: 1 / -1;
             text-align: center;
-            padding: 40px 20px;
+            padding: 36px 20px;
             background: var(--bg-glass);
             backdrop-filter: blur(12px);
             border: 1px dashed var(--border-glass);
             border-radius: 16px;
             color: var(--text-secondary);
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             font-weight: 600;
         }
 
@@ -1029,7 +1047,7 @@
         <!-- Customer Mode Banner -->
         <div class="customer-banner" id="customerBanner">
             <h2>✈️ Selected Flight Fares for You</h2>
-            <p>Filter flights below and click <strong>Pay</strong> to book directly via GPay / UPI.</p>
+            <p>Tap the quick filter pills below and click <strong>Pay</strong> to book via GPay / UPI.</p>
         </div>
 
         <!-- Agent Input Panel (Hidden automatically when customer opens shared link) -->
@@ -1061,62 +1079,41 @@
             </div>
         </div>
 
-        <!-- Glassmorphic Interactive Filter Section -->
-        <div class="filter-section" id="filterSection">
-            <div class="filter-header-row">
-                <div class="filter-title">
-                    🎛️ Filter & Sort Flights
-                    <span class="filter-count-badge" id="filterCountBadge">0 Flights</span>
-                </div>
-                <button class="reset-filters-btn" onclick="resetAllFilters()">↺ Reset Filters</button>
-            </div>
+        <!-- Compact Icon Pill Filter Bar -->
+        <div class="compact-filter-bar" id="filterSection">
+            <!-- Price Sort Toggle Pill -->
+            <button class="pill-chip" id="chipPrice" onclick="cyclePriceSort()" title="Sort by Price">
+                <span>💰</span><span id="chipPriceText">Price</span>
+            </button>
 
-            <div class="filter-grid">
-                <div class="filter-block">
-                    <div class="filter-block-label">💰 Sort by Price</div>
-                    <div class="filter-group" id="group-sort">
-                        <button class="filter-btn active" data-val="all" onclick="applySort('all', this)">Default</button>
-                        <button class="filter-btn" data-val="price-asc" onclick="applySort('price-asc', this)">Lowest Price</button>
-                        <button class="filter-btn" data-val="price-desc" onclick="applySort('price-desc', this)">Highest Price</button>
-                    </div>
-                </div>
+            <div class="pill-divider"></div>
 
-                <div class="filter-block">
-                    <div class="filter-block-label">🛑 Stops</div>
-                    <div class="filter-group" id="group-stops">
-                        <button class="filter-btn active" data-val="all" onclick="applyStopsFilter('all', this)">All Stops</button>
-                        <button class="filter-btn" data-val="nonstop" onclick="applyStopsFilter('nonstop', this)">Non Stop</button>
-                        <button class="filter-btn" data-val="1stop" onclick="applyStopsFilter('1stop', this)">1 Stop</button>
-                    </div>
-                </div>
+            <!-- Stops Toggle Pill -->
+            <button class="pill-chip" id="chipStops" onclick="cycleStopsFilter()" title="Filter Non-Stop / 1 Stop">
+                <span>🛑</span><span id="chipStopsText">All Stops</span>
+            </button>
 
-                <div class="filter-block">
-                    <div class="filter-block-label">🛫 Departure Time</div>
-                    <div class="filter-group" id="group-dep">
-                        <button class="filter-btn active" data-val="all" onclick="applyDepTimeFilter('all', this)">Any Time</button>
-                        <button class="filter-btn" data-val="morning" onclick="applyDepTimeFilter('morning', this)">Morning (00-12)</button>
-                        <button class="filter-btn" data-val="afternoon" onclick="applyDepTimeFilter('afternoon', this)">Afternoon (12-18)</button>
-                        <button class="filter-btn" data-val="evening" onclick="applyDepTimeFilter('evening', this)">Evening (18-24)</button>
-                    </div>
-                </div>
+            <div class="pill-divider"></div>
 
-                <div class="filter-block">
-                    <div class="filter-block-label">🛬 Arrival Time</div>
-                    <div class="filter-group" id="group-arr">
-                        <button class="filter-btn active" data-val="all" onclick="applyArrTimeFilter('all', this)">Any Time</button>
-                        <button class="filter-btn" data-val="morning" onclick="applyArrTimeFilter('morning', this)">Morning (00-12)</button>
-                        <button class="filter-btn" data-val="afternoon" onclick="applyArrTimeFilter('afternoon', this)">Afternoon (12-18)</button>
-                        <button class="filter-btn" data-val="evening" onclick="applyArrTimeFilter('evening', this)">Evening (18-24)</button>
-                    </div>
-                </div>
+            <!-- Departure Time Toggle Pill -->
+            <button class="pill-chip" id="chipDep" onclick="cycleDepFilter()" title="Filter Departure Time">
+                <span>🛫</span><span id="chipDepText">Dep: Any</span>
+            </button>
 
-                <div class="filter-block" style="grid-column: 1 / -1;">
-                    <div class="filter-block-label">✈️ Airlines</div>
-                    <div class="filter-group" id="filter-airlines">
-                        <button class="filter-btn active" data-val="all" onclick="applyAirlineFilter('all', this)">All Airlines</button>
-                    </div>
-                </div>
-            </div>
+            <!-- Arrival Time Toggle Pill -->
+            <button class="pill-chip" id="chipArr" onclick="cycleArrFilter()" title="Filter Arrival Time">
+                <span>🛬</span><span id="chipArrText">Arr: Any</span>
+            </button>
+
+            <div class="pill-divider"></div>
+
+            <!-- Airline Icon Dropdown Pill -->
+            <select class="airline-chip-select" id="chipAirlineSelect" onchange="applyAirlineSelect(this.value)" title="Filter by Airline">
+                <option value="all">✈️ All Airlines</option>
+            </select>
+
+            <span class="pill-count" id="filterCountBadge">0</span>
+            <button class="pill-reset" onclick="resetAllFilters()" title="Reset All Filters">↺</button>
         </div>
 
         <div id="cardsContainer" class="cards-grid"></div>
@@ -1212,10 +1209,15 @@
         let isCustomerView = false;
         let currentModalState = { sector: "", numericAmount: "0" };
 
-        let activeSort = 'all';
-        let activeStops = 'all';
-        let activeDepTime = 'all';
-        let activeArrTime = 'all';
+        // Compact Pill States
+        const PRICE_STATES = ['all', 'price-asc', 'price-desc'];
+        const STOPS_STATES = ['all', 'nonstop', '1stop'];
+        const TIME_STATES = ['all', 'morning', 'afternoon', 'evening'];
+
+        let priceIdx = 0;
+        let stopsIdx = 0;
+        let depIdx = 0;
+        let arrIdx = 0;
         let activeAirline = 'all';
 
         function parseAirport(str) {
@@ -1350,23 +1352,20 @@
 
             currentParsedFlights = parsedList;
             filteredFlights = [...parsedList];
-            document.getElementById('filterSection').style.display = 'block';
-            buildAirlineFilterButtons();
+            document.getElementById('filterSection').style.display = 'flex';
+            buildAirlineDropdown();
             resetAllFilters();
         }
 
-        function buildAirlineFilterButtons() {
-            const airlineContainer = document.getElementById('filter-airlines');
-            airlineContainer.innerHTML = `<button class="filter-btn active" data-val="all" onclick="applyAirlineFilter('all', this)">All Airlines</button>`;
-
+        function buildAirlineDropdown() {
+            const selectEl = document.getElementById('chipAirlineSelect');
+            selectEl.innerHTML = `<option value="all">✈️ All Airlines</option>`;
             const uniqueAirlines = [...new Set(currentParsedFlights.map(f => f.airlineName))];
             uniqueAirlines.forEach(airline => {
-                const btn = document.createElement('button');
-                btn.className = 'filter-btn';
-                btn.setAttribute('data-val', airline);
-                btn.textContent = airline;
-                btn.onclick = function() { applyAirlineFilter(airline, this); };
-                airlineContainer.appendChild(btn);
+                const opt = document.createElement('option');
+                opt.value = airline;
+                opt.textContent = `✈️ ${airline}`;
+                selectEl.appendChild(opt);
             });
         }
 
@@ -1377,63 +1376,134 @@
             }
         }
 
+        function cyclePriceSort() {
+            priceIdx = (priceIdx + 1) % PRICE_STATES.length;
+            const state = PRICE_STATES[priceIdx];
+            const chip = document.getElementById('chipPrice');
+            const label = document.getElementById('chipPriceText');
+
+            if (state === 'all') {
+                chip.classList.remove('active');
+                label.textContent = 'Price';
+                switchFilterTheme('');
+            } else if (state === 'price-asc') {
+                chip.classList.add('active');
+                label.textContent = 'Price ↑';
+                switchFilterTheme('filter-theme-price');
+            } else {
+                chip.classList.add('active');
+                label.textContent = 'Price ↓';
+                switchFilterTheme('filter-theme-price');
+            }
+            runCombinedFilters();
+        }
+
+        function cycleStopsFilter() {
+            stopsIdx = (stopsIdx + 1) % STOPS_STATES.length;
+            const state = STOPS_STATES[stopsIdx];
+            const chip = document.getElementById('chipStops');
+            const label = document.getElementById('chipStopsText');
+
+            if (state === 'all') {
+                chip.classList.remove('active');
+                label.textContent = 'All Stops';
+                switchFilterTheme('');
+            } else if (state === 'nonstop') {
+                chip.classList.add('active');
+                label.textContent = 'Non-Stop';
+                switchFilterTheme('filter-theme-stops');
+            } else {
+                chip.classList.add('active');
+                label.textContent = '1 Stop';
+                switchFilterTheme('filter-theme-stops');
+            }
+            runCombinedFilters();
+        }
+
+        function cycleDepFilter() {
+            depIdx = (depIdx + 1) % TIME_STATES.length;
+            const state = TIME_STATES[depIdx];
+            const chip = document.getElementById('chipDep');
+            const label = document.getElementById('chipDepText');
+            const map = {
+                all: 'Dep: Any',
+                morning: 'Dep: 🌅 AM',
+                afternoon: 'Dep: ☀️ PM',
+                evening: 'Dep: 🌙 Night'
+            };
+
+            label.textContent = map[state];
+            if (state === 'all') {
+                chip.classList.remove('active');
+                switchFilterTheme('');
+            } else {
+                chip.classList.add('active');
+                switchFilterTheme('filter-theme-time');
+            }
+            runCombinedFilters();
+        }
+
+        function cycleArrFilter() {
+            arrIdx = (arrIdx + 1) % TIME_STATES.length;
+            const state = TIME_STATES[arrIdx];
+            const chip = document.getElementById('chipArr');
+            const label = document.getElementById('chipArrText');
+            const map = {
+                all: 'Arr: Any',
+                morning: 'Arr: 🌅 AM',
+                afternoon: 'Arr: ☀️ PM',
+                evening: 'Arr: 🌙 Night'
+            };
+
+            label.textContent = map[state];
+            if (state === 'all') {
+                chip.classList.remove('active');
+                switchFilterTheme('');
+            } else {
+                chip.classList.add('active');
+                switchFilterTheme('filter-theme-time');
+            }
+            runCombinedFilters();
+        }
+
+        function applyAirlineSelect(val) {
+            activeAirline = val;
+            const sel = document.getElementById('chipAirlineSelect');
+            if (val === 'all') {
+                sel.classList.remove('active');
+                switchFilterTheme('');
+            } else {
+                sel.classList.add('active');
+                switchFilterTheme('filter-theme-airline');
+            }
+            runCombinedFilters();
+        }
+
         function resetAllFilters() {
-            activeSort = 'all';
-            activeStops = 'all';
-            activeDepTime = 'all';
-            activeArrTime = 'all';
+            priceIdx = 0;
+            stopsIdx = 0;
+            depIdx = 0;
+            arrIdx = 0;
             activeAirline = 'all';
 
-            document.querySelectorAll('.filter-section .filter-group').forEach(group => {
-                group.querySelectorAll('.filter-btn').forEach((btn, idx) => {
-                    if (idx === 0) btn.classList.add('active');
-                    else btn.classList.remove('active');
-                });
-            });
+            document.getElementById('chipPrice').classList.remove('active');
+            document.getElementById('chipPriceText').textContent = 'Price';
+
+            document.getElementById('chipStops').classList.remove('active');
+            document.getElementById('chipStopsText').textContent = 'All Stops';
+
+            document.getElementById('chipDep').classList.remove('active');
+            document.getElementById('chipDepText').textContent = 'Dep: Any';
+
+            document.getElementById('chipArr').classList.remove('active');
+            document.getElementById('chipArrText').textContent = 'Arr: Any';
+
+            const sel = document.getElementById('chipAirlineSelect');
+            sel.value = 'all';
+            sel.classList.remove('active');
 
             switchFilterTheme('');
             runCombinedFilters();
-        }
-
-        function applySort(type, btn) {
-            setActiveGroup(btn);
-            activeSort = type;
-            switchFilterTheme(type !== 'all' ? 'filter-theme-price' : '');
-            runCombinedFilters();
-        }
-
-        function applyStopsFilter(type, btn) {
-            setActiveGroup(btn);
-            activeStops = type;
-            switchFilterTheme(type !== 'all' ? 'filter-theme-stops' : '');
-            runCombinedFilters();
-        }
-
-        function applyDepTimeFilter(type, btn) {
-            setActiveGroup(btn);
-            activeDepTime = type;
-            switchFilterTheme(type !== 'all' ? 'filter-theme-time' : '');
-            runCombinedFilters();
-        }
-
-        function applyArrTimeFilter(type, btn) {
-            setActiveGroup(btn);
-            activeArrTime = type;
-            switchFilterTheme(type !== 'all' ? 'filter-theme-time' : '');
-            runCombinedFilters();
-        }
-
-        function applyAirlineFilter(name, btn) {
-            setActiveGroup(btn);
-            activeAirline = name;
-            switchFilterTheme(name !== 'all' ? 'filter-theme-airline' : '');
-            runCombinedFilters();
-        }
-
-        function setActiveGroup(clickedBtn) {
-            const parentGroup = clickedBtn.parentElement;
-            parentGroup.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-            clickedBtn.classList.add('active');
         }
 
         function matchTimeSlot(timeStr, slot) {
@@ -1446,22 +1516,27 @@
         }
 
         function runCombinedFilters() {
+            const sortState = PRICE_STATES[priceIdx];
+            const stopsState = STOPS_STATES[stopsIdx];
+            const depState = TIME_STATES[depIdx];
+            const arrState = TIME_STATES[arrIdx];
+
             filteredFlights = currentParsedFlights.filter(f => {
-                if (activeStops === 'nonstop' && !/non\s*stop/i.test(f.stops)) return false;
-                if (activeStops === '1stop' && !/1\s*stop/i.test(f.stops)) return false;
-                if (!matchTimeSlot(f.dep.time, activeDepTime)) return false;
-                if (!matchTimeSlot(f.arr.time, activeArrTime)) return false;
+                if (stopsState === 'nonstop' && !/non\s*stop/i.test(f.stops)) return false;
+                if (stopsState === '1stop' && !/1\s*stop/i.test(f.stops)) return false;
+                if (!matchTimeSlot(f.dep.time, depState)) return false;
+                if (!matchTimeSlot(f.arr.time, arrState)) return false;
                 if (activeAirline !== 'all' && f.airlineName !== activeAirline) return false;
                 return true;
             });
 
-            if (activeSort === 'price-asc') {
+            if (sortState === 'price-asc') {
                 filteredFlights.sort((a, b) => (a.numericPrice || parseFloat(extractNumericAmount(a.price)) || 0) - (b.numericPrice || parseFloat(extractNumericAmount(b.price)) || 0));
-            } else if (activeSort === 'price-desc') {
+            } else if (sortState === 'price-desc') {
                 filteredFlights.sort((a, b) => (b.numericPrice || parseFloat(extractNumericAmount(b.price)) || 0) - (a.numericPrice || parseFloat(extractNumericAmount(a.price)) || 0));
             }
 
-            document.getElementById('filterCountBadge').textContent = `${filteredFlights.length} of ${currentParsedFlights.length} Flights`;
+            document.getElementById('filterCountBadge').textContent = `${filteredFlights.length}/${currentParsedFlights.length}`;
             renderFlightCards(filteredFlights, upiField.value.trim() || CONFIG.defaultUpiId);
         }
 
@@ -1470,7 +1545,7 @@
             container.innerHTML = '';
 
             if (flights.length === 0 && currentParsedFlights.length > 0) {
-                container.innerHTML = `<div class="empty-filter-msg">No flights match the selected filters. Click <strong>Reset Filters</strong> above to view all options.</div>`;
+                container.innerHTML = `<div class="empty-filter-msg">No flights match the selected filters. Tap <strong>↺</strong> to reset.</div>`;
                 return;
             }
 
@@ -1804,15 +1879,15 @@
                         isCustomerView = true;
                         document.getElementById('adminPanel').style.display = 'none';
                         document.getElementById('customerBanner').style.display = 'block';
-                        document.getElementById('filterSection').style.display = 'block';
+                        document.getElementById('filterSection').style.display = 'flex';
                         upiField.value = payload.u || CONFIG.defaultUpiId;
                         currentParsedFlights = payload.f.map(item => ({
                             ...item,
                             numericPrice: item.numericPrice || parseFloat(extractNumericAmount(item.price)) || 0
                         }));
                         filteredFlights = [...currentParsedFlights];
-                        buildAirlineFilterButtons();
-                        document.getElementById('filterCountBadge').textContent = `${filteredFlights.length} of ${currentParsedFlights.length} Flights`;
+                        buildAirlineDropdown();
+                        document.getElementById('filterCountBadge').textContent = `${filteredFlights.length}/${currentParsedFlights.length}`;
                         renderFlightCards(filteredFlights, payload.u || CONFIG.defaultUpiId);
                     }
                 } catch (e) {

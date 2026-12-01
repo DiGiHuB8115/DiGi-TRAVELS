@@ -3,17 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DiGi HuB - UPI Payment QR Generator</title>
+  <title>DiGi HuB - Flight Card & UPI Payment</title>
   <!-- QR Code Styling Library for Center Logo -->
   <script type="text/javascript" src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
+  <!-- html2canvas for High-Quality Card & QR PNG Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
     :root {
       --bg-color: #0b0f19;
-      --card-bg: rgba(23, 32, 53, 0.85);
+      --card-bg: rgba(23, 32, 53, 0.9);
       --text-color: #f8fafc;
       --subtext-color: #94a3b8;
-      --input-bg: rgba(15, 23, 42, 0.8);
-      --border-color: rgba(255, 255, 255, 0.12);
+      --input-bg: rgba(15, 23, 42, 0.85);
+      --border-color: rgba(255, 255, 255, 0.14);
       --accent-blue: #3b82f6;
       --accent-green: #10b981;
       --accent-red: #ef4444;
@@ -21,7 +23,7 @@
 
     body.light-mode {
       --bg-color: #f1f5f9;
-      --card-bg: rgba(255, 255, 255, 0.92);
+      --card-bg: rgba(255, 255, 255, 0.95);
       --text-color: #0f172a;
       --subtext-color: #475569;
       --input-bg: #f8fafc;
@@ -41,19 +43,19 @@
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      align-items: center;
+      align-items: flex-start;
       padding: 16px;
       transition: background-color 0.3s, color 0.3s;
     }
 
-    .card {
+    .app-container {
       background: var(--card-bg);
       backdrop-filter: blur(14px);
       border: 1px solid var(--border-color);
       border-radius: 20px;
       width: 100%;
-      max-width: 420px;
-      padding: 22px;
+      max-width: 460px;
+      padding: 20px;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
     }
 
@@ -61,8 +63,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
-      font-size: 0.82rem;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
       color: var(--subtext-color);
     }
 
@@ -82,15 +85,15 @@
 
     .header {
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .header img {
-      width: 62px;
-      height: 62px;
+      width: 60px;
+      height: 60px;
       border-radius: 50%;
       border: 2px solid var(--accent-blue);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       object-fit: cover;
     }
 
@@ -105,47 +108,166 @@
     .header p {
       font-size: 0.85rem;
       color: var(--subtext-color);
-      margin-top: 2px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 18px;
+      background: var(--input-bg);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .tab-btn {
+      padding: 10px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--subtext-color);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
     .form-group {
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .form-group label {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--subtext-color);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .form-group input {
       width: 100%;
-      padding: 11px 14px;
+      padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid var(--border-color);
       background: var(--input-bg);
       color: var(--text-color);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       outline: none;
-      transition: border-color 0.2s;
     }
 
     .form-group input:focus {
       border-color: var(--accent-blue);
     }
 
-    .qr-wrapper {
-      background: #ffffff;
+    /* Flight Preview Card */
+    .flight-preview {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid rgba(59, 130, 246, 0.4);
       border-radius: 16px;
       padding: 16px;
-      margin: 18px auto;
+      margin-top: 14px;
+      color: #f8fafc;
+    }
+
+    .fp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .fp-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .fp-brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+    }
+
+    .fp-route {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .fp-city {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    .fp-plane {
+      font-size: 1.2rem;
+      color: #10b981;
+    }
+
+    .fp-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 0.82rem;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .fp-details div span {
+      display: block;
+      color: #94a3b8;
+      font-size: 0.72rem;
+    }
+
+    /* High-Res QR Box */
+    .qr-export-box {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin: 16px auto;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       width: fit-content;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      border: 2px solid #e2e8f0;
+    }
+
+    .qr-box-title {
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
     }
 
     #qr-canvas {
@@ -154,14 +276,22 @@
       align-items: center;
     }
 
-    .qr-caption {
-      color: #0f172a;
-      font-size: 0.82rem;
+    .qr-upi-text {
+      color: #1e293b;
+      font-size: 0.84rem;
       font-weight: 600;
       margin-top: 8px;
-      text-align: center;
     }
 
+    .qr-mobile-text {
+      color: #059669;
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-top: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Buttons */
     .btn-group {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -170,10 +300,10 @@
     }
 
     .btn {
-      padding: 12px;
+      padding: 11px;
       border: none;
       border-radius: 10px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
       color: #fff;
@@ -186,24 +316,24 @@
       opacity: 0.9;
     }
 
-    .btn-pay {
+    .btn-green {
       background: linear-gradient(135deg, #10b981, #059669);
       grid-column: span 2;
-      font-size: 1rem;
+      font-size: 0.96rem;
     }
 
-    .btn-share {
+    .btn-blue {
       background: var(--accent-blue);
     }
 
-    .btn-download {
+    .btn-red {
       background: var(--accent-red);
     }
   </style>
 </head>
 <body>
 
-<div class="card">
+<div class="app-container">
   <div class="top-bar">
     <span id="live-clock">--/--/---- | --:--:--</span>
     <button class="theme-btn" id="theme-toggle" title="Theme Toggle">☀️</button>
@@ -211,39 +341,130 @@
 
   <div class="header">
     <img src="https://i.imgur.com/GLqbAYC.png" alt="DiGi HuB Logo">
-    <h1>DiGi HuB Payment</h1>
-    <p>സ്കാൻ ചെയ്ത് പണമടയ്ക്കുക (UPI Payment)</p>
+    <h1>DiGi HuB Travel & Pay</h1>
+    <p>ഫ്ലൈറ്റ് കാർഡ് & UPI പേയ്‌മെന്റ് പോർട്ടൽ</p>
   </div>
 
-  <div class="form-group">
-    <label for="upi-id">UPI ID (ആവശ്യമെങ്കിൽ മാറ്റാവുന്നതാണ്)</label>
-    <input type="text" id="upi-id" value="918289828115@federal" placeholder="Enter UPI ID">
+  <!-- Navigation Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('flight-tab', this)">✈️ Flight Card</button>
+    <button class="tab-btn" onclick="switchTab('upi-tab', this)">💳 UPI Payment</button>
   </div>
 
-  <div class="form-group">
-    <label for="payee-name">സ്ഥാപനത്തിന്റെ പേര് (Payee Name)</label>
-    <input type="text" id="payee-name" value="DiGi HuB" placeholder="Enter Name">
+  <!-- TAB 1: FLIGHT CARD GENERATOR -->
+  <div id="flight-tab" class="tab-content active">
+    <div class="grid-2">
+      <div class="form-group">
+        <label>From (പുറപ്പെടുന്ന സ്ഥലം)</label>
+        <input type="text" id="f-from" value="CCJ (Calicut)" oninput="updateFlightCard()">
+      </div>
+      <div class="form-group">
+        <label>To (എത്തുന്ന സ്ഥലം)</label>
+        <input type="text" id="f-to" value="DXB (Dubai)" oninput="updateFlightCard()">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label>Airline (എയർലൈൻ)</label>
+        <input type="text" id="f-airline" value="Air India Express" oninput="updateFlightCard()">
+      </div>
+      <div class="form-group">
+        <label>Date (തീയതി)</label>
+        <input type="date" id="f-date" oninput="updateFlightCard()">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label>Time (സമയം)</label>
+        <input type="text" id="f-time" value="10:30 AM - 01:15 PM" oninput="updateFlightCard()">
+      </div>
+      <div class="form-group">
+        <label>Baggage (ബാഗേജ്)</label>
+        <input type="text" id="f-baggage" value="30 KG + 7 KG" oninput="updateFlightCard()">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Ticket Fare (നിരക്ക് ₹)</label>
+      <input type="number" id="f-price" value="14500" oninput="updateFlightCard(); syncFareToUpi();">
+    </div>
+
+    <!-- Flight Card Visual Output -->
+    <div id="flight-card-capture" class="flight-preview">
+      <div class="fp-top">
+        <div class="fp-brand">
+          <img src="https://i.imgur.com/GLqbAYC.png" crossorigin="anonymous" alt="Logo">
+          <span>DiGi HuB Travels</span>
+        </div>
+        <span id="card-airline" style="font-size:0.82rem; color:#38bdf8; font-weight:600;">Air India Express</span>
+      </div>
+
+      <div class="fp-route">
+        <div class="fp-city" id="card-from">CCJ (Calicut)</div>
+        <div class="fp-plane">✈️ ➔</div>
+        <div class="fp-city" id="card-to">DXB (Dubai)</div>
+      </div>
+
+      <div class="fp-details">
+        <div><span>Date</span><strong id="card-date">--/--/----</strong></div>
+        <div><span>Time</span><strong id="card-time">10:30 AM - 01:15 PM</strong></div>
+        <div><span>Baggage</span><strong id="card-baggage">30 KG + 7 KG</strong></div>
+        <div><span>Total Fare</span><strong id="card-price" style="color:#10b981; font-size:0.95rem;">₹14,500</strong></div>
+      </div>
+      <div style="text-align:center; font-size:0.75rem; color:#94a3b8; margin-top:10px;">
+        Contact: +91 8289828115 | UPI: 918289828115@federal
+      </div>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn btn-green" onclick="downloadFlightCard()">ഫ്ലൈറ്റ് കാർഡ് PNG ഡൗൺലോഡ്</button>
+    </div>
   </div>
 
-  <div class="form-group">
-    <label for="amount">തുക (Amount ₹ - നിർബന്ധമില്ല)</label>
-    <input type="number" id="amount" placeholder="ഉദാ: 500" min="1" step="any">
-  </div>
+  <!-- TAB 2: UPI PAYMENT & HIGH-RES QR -->
+  <div id="upi-tab" class="tab-content">
+    <div class="form-group">
+      <label for="upi-id">UPI ID (ആവശ്യമെങ്കിൽ മാറ്റാം)</label>
+      <input type="text" id="upi-id" value="918289828115@federal">
+    </div>
 
-  <div class="form-group">
-    <label for="note">കുറിപ്പ് (Note - നിർബന്ധമില്ല)</label>
-    <input type="text" id="note" placeholder="ഉദാ: Service Charge">
-  </div>
+    <div class="grid-2">
+      <div class="form-group">
+        <label for="payee-name">പേര് (Payee Name)</label>
+        <input type="text" id="payee-name" value="DiGi HuB">
+      </div>
+      <div class="form-group">
+        <label for="mobile-display-input">മൊബൈൽ നമ്പർ</label>
+        <input type="text" id="mobile-display-input" value="8289828115">
+      </div>
+    </div>
 
-  <div class="qr-wrapper">
-    <div id="qr-canvas"></div>
-    <div class="qr-caption" id="display-upi">918289828115@federal</div>
-  </div>
+    <div class="grid-2">
+      <div class="form-group">
+        <label for="amount">തുക (Amount ₹)</label>
+        <input type="number" id="amount" placeholder="ഉദാ: 14500" min="1" step="any">
+      </div>
+      <div class="form-group">
+        <label for="note">കുറിപ്പ് (Note)</label>
+        <input type="text" id="note" placeholder="Flight Ticket / Service">
+      </div>
+    </div>
 
-  <div class="btn-group">
-    <a id="pay-now-btn" href="#" class="btn btn-pay">Pay via UPI App</a>
-    <button id="share-btn" class="btn btn-share">ലിങ്ക് ഷെയർ ചെയ്യുക</button>
-    <button id="download-btn" class="btn btn-download">QR ഡൗൺലോഡ്</button>
+    <!-- High-Quality Exportable QR Card -->
+    <div id="qr-full-card" class="qr-export-box">
+      <div class="qr-box-title">DiGi HuB</div>
+      <div id="qr-canvas"></div>
+      <div class="qr-upi-text" id="display-upi">918289828115@federal</div>
+      <div class="qr-mobile-text" id="display-mobile">Mob: 8289828115</div>
+    </div>
+
+    <div class="btn-group">
+      <a id="pay-now-btn" href="#" class="btn btn-green">Pay via UPI App</a>
+      <button id="share-btn" class="btn btn-blue">വിവരങ്ങൾ ഷെയർ ചെയ്യുക</button>
+      <button id="download-btn" class="btn btn-red">HD QR PNG ഡൗൺലോഡ്</button>
+    </div>
   </div>
 </div>
 
@@ -251,21 +472,34 @@
   const logoUrl = "https://i.imgur.com/GLqbAYC.png";
   const upiInput = document.getElementById("upi-id");
   const nameInput = document.getElementById("payee-name");
+  const mobileInput = document.getElementById("mobile-display-input");
   const amountInput = document.getElementById("amount");
   const noteInput = document.getElementById("note");
   const displayUpi = document.getElementById("display-upi");
+  const displayMobile = document.getElementById("display-mobile");
   const payNowBtn = document.getElementById("pay-now-btn");
   const shareBtn = document.getElementById("share-btn");
   const downloadBtn = document.getElementById("download-btn");
   const themeToggle = document.getElementById("theme-toggle");
 
-  // Initialize QRCodeStyling with Center Logo
+  // Tab Switching
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Initialize High-Resolution QR Code (600x600 internal canvas scaled cleanly)
   const qrCode = new QRCodeStyling({
-    width: 220,
-    height: 220,
+    width: 600,
+    height: 600,
     type: "canvas",
     data: "upi://pay?pa=918289828115@federal&pn=DiGi%20HuB&cu=INR",
     image: logoUrl,
+    qrOptions: {
+      errorCorrectionLevel: "H"
+    },
     dotsOptions: {
       color: "#0f172a",
       type: "rounded"
@@ -279,16 +513,26 @@
       type: "dot"
     },
     backgroundOptions: {
-      color: "#ffffff",
+      color: "#ffffff"
     },
     imageOptions: {
       crossOrigin: "anonymous",
-      margin: 4,
-      imageSize: 0.35
+      margin: 8,
+      imageSize: 0.32
     }
   });
 
-  qrCode.append(document.getElementById("qr-canvas"));
+  const qrContainer = document.getElementById("qr-canvas");
+  qrCode.append(qrContainer);
+
+  // Scale canvas CSS display size while preserving 600x600 HD resolution
+  setTimeout(() => {
+    const canvas = qrContainer.querySelector("canvas");
+    if (canvas) {
+      canvas.style.width = "220px";
+      canvas.style.height = "220px";
+    }
+  }, 100);
 
   function buildUpiUrl() {
     const pa = upiInput.value.trim() || "918289828115@federal";
@@ -308,34 +552,38 @@
 
   function updateQR() {
     const { url, pa } = buildUpiUrl();
+    const mob = mobileInput.value.trim() || "8289828115";
     displayUpi.textContent = pa;
+    displayMobile.textContent = `Mob: ${mob}`;
     payNowBtn.href = url;
-    qrCode.update({
-      data: url
-    });
+    qrCode.update({ data: url });
   }
 
-  [upiInput, nameInput, amountInput, noteInput].forEach(el => {
+  [upiInput, nameInput, mobileInput, amountInput, noteInput].forEach(el => {
     el.addEventListener("input", updateQR);
   });
 
-  // Download QR with Logo
+  // Download High-Resolution PNG (including QR + Logo + UPI ID + Mobile Number)
   downloadBtn.addEventListener("click", () => {
-    qrCode.download({ name: "DiGiHuB_UPI_QR", extension: "png" });
+    const target = document.getElementById("qr-full-card");
+    html2canvas(target, { scale: 4, useCORS: true, backgroundColor: "#ffffff" }).then(canvas => {
+      const link = document.createElement("a");
+      link.download = `DiGiHuB_UPI_QR_${mobileInput.value.trim() || "8289828115"}.png`;
+      link.href = canvas.toDataURL("image/png", 1.0);
+      link.click();
+    });
   });
 
-  // Share UPI Details / Link
+  // Share UPI Details
   shareBtn.addEventListener("click", async () => {
     const { url, pa } = buildUpiUrl();
     const am = amountInput.value.trim();
-    const shareText = `DiGi HuB Payment\nUPI ID: ${pa}${am ? `\nAmount: ₹${am}` : ""}\nPay Link: ${url}`;
+    const mob = mobileInput.value.trim() || "8289828115";
+    const shareText = `DiGi HuB Payment\nUPI ID: ${pa}\nMobile: ${mob}${am ? `\nAmount: ₹${am}` : ""}\nPay Link: ${url}`;
 
     if (navigator.share) {
       try {
-        await navigator.share({
-          title: "DiGi HuB UPI Payment",
-          text: shareText
-        });
+        await navigator.share({ title: "DiGi HuB Payment", text: shareText });
       } catch (err) {}
     } else {
       navigator.clipboard.writeText(shareText);
@@ -343,13 +591,49 @@
     }
   });
 
+  // Flight Card Logic
+  function updateFlightCard() {
+    document.getElementById("card-from").textContent = document.getElementById("f-from").value || "---";
+    document.getElementById("card-to").textContent = document.getElementById("f-to").value || "---";
+    document.getElementById("card-airline").textContent = document.getElementById("f-airline").value || "---";
+    document.getElementById("card-date").textContent = document.getElementById("f-date").value || "--/--/----";
+    document.getElementById("card-time").textContent = document.getElementById("f-time").value || "---";
+    document.getElementById("card-baggage").textContent = document.getElementById("f-baggage").value || "---";
+    const price = document.getElementById("f-price").value;
+    document.getElementById("card-price").textContent = price ? `₹${Number(price).toLocaleString('en-IN')}` : "₹0";
+  }
+
+  function syncFareToUpi() {
+    const price = document.getElementById("f-price").value;
+    if (price) {
+      amountInput.value = price;
+      noteInput.value = `${document.getElementById("f-from").value} to ${document.getElementById("f-to").value}`;
+      updateQR();
+    }
+  }
+
+  function downloadFlightCard() {
+    const card = document.getElementById("flight-card-capture");
+    html2canvas(card, { scale: 3, useCORS: true }).then(canvas => {
+      const link = document.createElement("a");
+      link.download = "DiGiHuB_Flight_Quote.png";
+      link.href = canvas.toDataURL("image/png", 1.0);
+      link.click();
+    });
+  }
+
+  // Set Default Today's Date
+  document.getElementById("f-date").valueAsDate = new Date();
+  updateFlightCard();
+  syncFareToUpi();
+
   // Theme Toggle (Symbol Only)
   themeToggle.addEventListener("click", () => {
     document.body.classList.toggle("light-mode");
     themeToggle.textContent = document.body.classList.contains("light-mode") ? "🌙" : "☀️";
   });
 
-  // Live Clock & Date
+  // Live Clock
   function updateClock() {
     const now = new Date();
     const dateStr = now.toLocaleDateString("en-GB");
@@ -358,7 +642,6 @@
   }
   setInterval(updateClock, 1000);
   updateClock();
-  updateQR();
 </script>
 
 </body>

@@ -811,36 +811,36 @@
     <div class="container">
         <!-- Customer Mode Banner -->
         <div class="customer-banner" id="customerBanner">
-            <h2>✈️ നിങ്ങൾക്കായി തിരഞ്ഞെടുത്ത ഫ്ലൈറ്റ് നിരക്കുകൾ</h2>
-            <p>ഇഷ്ടമുള്ള ഫ്ലൈറ്റിന് താഴെയുള്ള <strong>Pay Now</strong> ബട്ടൺ അമർത്തി GPay / UPI വഴി നേരിട്ട് പണമടയ്ക്കാവുന്നതാണ്.</p>
+            <h2>✈️ Selected Flight Fares for You</h2>
+            <p>Click the <strong>Pay Now</strong> button below your preferred flight to pay directly via GPay / UPI.</p>
         </div>
 
         <!-- Agent Input Panel (Hidden automatically when customer opens shared link) -->
         <div class="input-panel" id="adminPanel">
             <div class="input-header">
-                <h2>✈️ ഫ്ലൈറ്റ് വിവരങ്ങൾ ഇവിടെ പേസ്റ്റ് ചെയ്യുക (1 മുതൽ 5 വരെ ഫ്ലൈറ്റുകൾ)</h2>
+                <h2>✈️ Paste Flight Details Below (1 to 5 Flights)</h2>
             </div>
 
             <div class="upi-config-row">
                 <label for="upiInput">💳 UPI ID:</label>
-                <input type="text" id="upiInput" placeholder="നിങ്ങളുടെ UPI ID നൽകുക" onchange="saveUpiId()">
+                <input type="text" id="upiInput" value="918289828115@federal" placeholder="Enter UPI ID (e.g. 918289828115@federal)" onchange="saveUpiId()">
             </div>
 
-            <textarea id="rawInput" placeholder="പോർട്ടലിൽ നിന്ന് കോപ്പി ചെയ്ത ഫ്ലൈറ്റ് വിവരങ്ങൾ ഇവിടെ പേസ്റ്റ് ചെയ്യുക..."></textarea>
+            <textarea id="rawInput" placeholder="Paste flight quote text copied from portal here..."></textarea>
 
             <div class="btn-group">
-                <button class="btn btn-primary" onclick="generateCards()">✨ കാർഡുകൾ നിർമ്മിക്കുക</button>
-                <button class="btn btn-link" id="copyLinkBtn" style="display:none;" onclick="createCustomerLink()">🔗 കസ്റ്റമർ പേയ്മെന്റ് ലിങ്ക് നിർമ്മിക്കുക</button>
-                <button class="btn btn-success" id="downloadAllBtn" style="display:none;" onclick="downloadAllCards()">📥 എല്ലാം PNG ഡൗൺലോഡ്</button>
-                <button class="btn btn-share-all" id="shareAllBtn" style="display:none;" onclick="shareAllCards()">📤 എല്ലാം ഷെയർ</button>
-                <button class="btn btn-danger" onclick="clearAll()">🗑️ ക്ലിയർ</button>
+                <button class="btn btn-primary" onclick="generateCards()">✨ Generate Cards</button>
+                <button class="btn btn-link" id="copyLinkBtn" style="display:none;" onclick="createCustomerLink()">🔗 Create Customer Payment Link</button>
+                <button class="btn btn-success" id="downloadAllBtn" style="display:none;" onclick="downloadAllCards()">📥 Download All PNG</button>
+                <button class="btn btn-share-all" id="shareAllBtn" style="display:none;" onclick="shareAllCards()">📤 Share All</button>
+                <button class="btn btn-danger" onclick="clearAll()">🗑️ Clear</button>
             </div>
 
             <!-- Generated Customer Link Box -->
             <div class="share-link-box" id="shareLinkBox">
                 <input type="text" id="generatedUrl" readonly>
-                <button class="btn btn-success" onclick="copyShareUrl()">📋 ലിങ്ക് കോപ്പി</button>
-                <button class="btn btn-primary" onclick="shareUrlToWhatsApp()">📲 വാട്സാപ്പിൽ അയക്കുക</button>
+                <button class="btn btn-success" onclick="copyShareUrl()">📋 Copy Link</button>
+                <button class="btn btn-primary" onclick="shareUrlToWhatsApp()">📲 Send via WhatsApp</button>
             </div>
         </div>
 
@@ -856,8 +856,8 @@
 
             <div class="modal-edit-row" id="modalEditFields">
                 <div>
-                    <label>UPI ID (മാറ്റാം)</label>
-                    <input type="text" id="modalUpiInput" oninput="refreshModalQR()">
+                    <label>UPI ID (Editable)</label>
+                    <input type="text" id="modalUpiInput" value="918289828115@federal" oninput="refreshModalQR()">
                 </div>
                 <div>
                     <label>Mobile Number</label>
@@ -873,10 +873,10 @@
             </div>
 
             <div class="modal-btns">
-                <a href="#" id="directUpiLink" class="gpay-launch-btn">📱 GPay / PhonePe / Paytm തുറക്കുക</a>
+                <a href="#" id="directUpiLink" class="gpay-launch-btn">📱 Open GPay / PhonePe / Paytm</a>
                 <div class="modal-sub-btns">
                     <button class="hd-qr-btn" onclick="downloadHighResQR()">📥 HD QR PNG</button>
-                    <button class="close-modal-btn" onclick="document.getElementById('payModal').style.display='none'">അടയ്ക്കുക (Close)</button>
+                    <button class="close-modal-btn" onclick="document.getElementById('payModal').style.display='none'">Close</button>
                 </div>
             </div>
         </div>
@@ -884,7 +884,7 @@
 
     <script>
         // ==========================================
-        // നിങ്ങളുടെ സ്ഥിരമായ വിവരങ്ങളും UPI ID-യും
+        // Default Agency & Federal Bank UPI Settings
         // ==========================================
         const CONFIG = {
             agencyName: "DiGi Travels",
@@ -897,15 +897,17 @@
 
         document.getElementById('headerLogo').src = CONFIG.logoUrl;
 
-        // Load saved UPI ID or use new default 918289828115@federal
+        // Always default to Federal Bank UPI ID unless explicitly saved otherwise
         const upiField = document.getElementById('upiInput');
-        const savedUpi = localStorage.getItem('digitravels_upi');
-        upiField.value = (savedUpi && savedUpi !== "8289828115@okbizaxis") ? savedUpi : CONFIG.defaultUpiId;
+        const savedUpi = localStorage.getItem('digitravels_federal_upi');
+        upiField.value = savedUpi ? savedUpi : CONFIG.defaultUpiId;
 
         function saveUpiId() {
-            localStorage.setItem('digitravels_upi', upiField.value.trim());
+            const val = upiField.value.trim() || CONFIG.defaultUpiId;
+            upiField.value = val;
+            localStorage.setItem('digitravels_federal_upi', val);
             if (currentParsedFlights.length > 0) {
-                renderFlightCards(currentParsedFlights, upiField.value.trim());
+                renderFlightCards(currentParsedFlights, val);
             }
         }
 
@@ -963,7 +965,7 @@
         function generateCards() {
             const raw = document.getElementById('rawInput').value.trim();
             if (!raw) {
-                alert("ദയവായി ഫ്ലൈറ്റ് വിവരങ്ങൾ പേസ്റ്റ് ചെയ്യുക!");
+                alert("Please paste flight details first!");
                 return;
             }
 
@@ -980,7 +982,7 @@
             const flightBlocks = raw.split(/(?=\n\s*\d+\.\s*(?:✈️)?\s*[A-Za-z])/g).filter(block => /^\s*\d+\./.test(block));
 
             if (flightBlocks.length === 0) {
-                alert("ഫ്ലൈറ്റ് വിവരങ്ങൾ തിരിച്ചറിയാൻ സാധിച്ചില്ല.");
+                alert("Could not recognize flight details. Please check the pasted format.");
                 return;
             }
 
@@ -1058,7 +1060,7 @@
             });
 
             currentParsedFlights = parsedList;
-            renderFlightCards(parsedList, upiField.value.trim());
+            renderFlightCards(parsedList, upiField.value.trim() || CONFIG.defaultUpiId);
         }
 
         function renderFlightCards(flights, activeUpiId) {
@@ -1069,11 +1071,10 @@
                 const isZeroCheckIn = /^0\s*KG/i.test(f.checkInBag);
                 const isNonStop = /non\s*stop/i.test(f.stops);
                 const cardId = `flight-card-${index + 1}`;
-                const numericPrice = extractNumericAmount(f.price);
                 const sectorLabel = `${f.origin.code}-${f.dest.code}`;
 
                 const rateHtml = !isCustomerView
-                    ? `<div class="price-tag editable-rate" id="price-display-${index}" onclick="enableRateEdit(${index})" title="നിരക്ക് എഡിറ്റ് ചെയ്യാൻ ക്ലിക്ക് ചെയ്യുക">
+                    ? `<div class="price-tag editable-rate" id="price-display-${index}" onclick="enableRateEdit(${index})" title="Click to edit fare">
                          <span>${f.price}</span>
                          <span style="font-size:0.75rem; opacity:0.85;">✏️</span>
                        </div>`
@@ -1165,7 +1166,7 @@
                             </button>
                             ${!isCustomerView ? `
                             <button class="btn btn-card-action share-btn" onclick="shareSingleCard('${cardId}', '${sectorLabel}-Option${index + 1}')">
-                                📤 ഷെയർ
+                                📤 Share
                             </button>` : ''}
                         </div>
                     </div>
@@ -1207,7 +1208,7 @@
             if (flight && newNum && !isNaN(parseFloat(newNum))) {
                 flight.price = formatCurrencyDisplay(flight.price, newNum);
             }
-            renderFlightCards(currentParsedFlights, upiField.value.trim());
+            renderFlightCards(currentParsedFlights, upiField.value.trim() || CONFIG.defaultUpiId);
         }
 
         // High-Resolution QR Instance with DiGi HuB Center Logo
@@ -1296,7 +1297,7 @@
                 link.href = canvas.toDataURL('image/png', 1.0);
                 link.click();
             } catch (err) {
-                alert("QR ഡൗൺലോഡ് പിശക്: " + err.message);
+                alert("QR Download Error: " + err.message);
             }
         }
 
@@ -1328,12 +1329,12 @@
             const urlInput = document.getElementById('generatedUrl');
             urlInput.select();
             navigator.clipboard.writeText(urlInput.value);
-            alert("കസ്റ്റമർ പേയ്മെന്റ് ലിങ്ക് കോപ്പി ചെയ്തു!");
+            alert("Customer payment link copied to clipboard!");
         }
 
         function shareUrlToWhatsApp() {
             const url = document.getElementById('generatedUrl').value;
-            const msg = encodeURIComponent(`✈️ *DiGi Travels - Flight Quotation*\n\nനിങ്ങളുടെ യാത്രയ്ക്കുള്ള ഫ്ലൈറ്റ് നിരക്കുകളും പേയ്മെന്റ് ഓപ്ഷനും താഴെ കാണുന്ന ലിങ്കിൽ ലഭ്യമാണ്:\n${url}`);
+            const msg = encodeURIComponent(`✈️ *DiGi Travels - Flight Quotation*\n\nView your selected flight fares and pay directly online using the link below:\n${url}`);
             window.open(`https://wa.me/?text=${msg}`, '_blank');
         }
 
@@ -1352,7 +1353,7 @@
                         document.getElementById('customerBanner').style.display = 'block';
                         upiField.value = payload.u || CONFIG.defaultUpiId;
                         currentParsedFlights = payload.f;
-                        renderFlightCards(payload.f, payload.u);
+                        renderFlightCards(payload.f, payload.u || CONFIG.defaultUpiId);
                     }
                 } catch (e) {
                     console.error("Invalid quote link data", e);
@@ -1380,7 +1381,7 @@
                 link.click();
                 URL.revokeObjectURL(link.href);
             } catch (err) {
-                alert("ഡൗൺലോഡ് പരാജയപ്പെട്ടു: " + err.message);
+                alert("Download failed: " + err.message);
             }
         }
 
@@ -1395,10 +1396,10 @@
                         title: 'DiGi Travels Flight Quote'
                     });
                 } else {
-                    alert("ഈ ബ്രൗസറിൽ നേരിട്ട് ഇമേജ് ഷെയർ ചെയ്യാൻ കഴിയില്ല. PNG ഡൗൺലോഡ് ചെയ്ത് അയക്കുക.");
+                    alert("Direct image sharing is not supported in this browser. Please download the PNG and share.");
                 }
             } catch (err) {
-                if (err.name !== 'AbortError') alert("പിശക്: " + err.message);
+                if (err.name !== 'AbortError') alert("Error: " + err.message);
             }
         }
 
@@ -1425,10 +1426,10 @@
                         title: 'DiGi Travels Flight Quotations'
                     });
                 } catch (err) {
-                    if (err.name !== 'AbortError') alert("പിശക്: " + err.message);
+                    if (err.name !== 'AbortError') alert("Error: " + err.message);
                 }
             } else {
-                alert("ഒന്നിലധികം ചിത്രങ്ങൾ ഒന്നിച്ച് ഷെയർ ചെയ്യുന്നത് ഈ ബ്രൗസർ പിന്തുണയ്ക്കുന്നില്ല.");
+                alert("Sharing multiple images together is not supported in this browser.");
             }
         }
 

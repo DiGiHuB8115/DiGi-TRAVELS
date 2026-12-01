@@ -639,9 +639,9 @@
 
         .btn-card-action {
             flex: 1;
-            min-width: 110px;
-            padding: 10px 12px;
-            font-size: 0.8rem;
+            min-width: 95px;
+            padding: 10px 10px;
+            font-size: 0.78rem;
         }
 
         .download-btn {
@@ -654,6 +654,12 @@
             background: rgba(168, 85, 247, 0.15);
             color: #c084fc;
             border: 1px solid rgba(168, 85, 247, 0.35);
+        }
+
+        .single-link-btn {
+            background: rgba(245, 158, 11, 0.15);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.35);
         }
 
         .pay-btn {
@@ -866,7 +872,7 @@
 
             <div class="btn-group">
                 <button class="btn btn-primary" onclick="generateCards()">✨ Generate Cards</button>
-                <button class="btn btn-link" id="copyLinkBtn" style="display:none;" onclick="createCustomerLink()">🔗 Create Customer Payment Link</button>
+                <button class="btn btn-link" id="copyLinkBtn" style="display:none;" onclick="createCustomerLink()">🔗 Share Link</button>
                 <button class="btn btn-success" id="downloadAllBtn" style="display:none;" onclick="downloadAllCards()">📥 Download All PNG</button>
                 <button class="btn btn-share-all" id="shareAllBtn" style="display:none;" onclick="shareAllCards()">📤 Share All Images</button>
                 <button class="btn btn-danger" onclick="clearAll()">🗑️ Clear</button>
@@ -888,7 +894,7 @@
         </div>
     </div>
 
-    <!-- UPI Payment Modal (High-Res QR with DiGi HuB Logo + Mobile Number + Editable Payment Details) -->
+    <!-- UPI Payment Modal -->
     <div class="modal-overlay" id="payModal" onclick="closePayModal(event)">
         <div class="modal-box" onclick="event.stopPropagation()">
             <h3 id="modalFlightTitle">DiGi Travels Payment</h3>
@@ -917,7 +923,7 @@
                 <a href="#" id="directUpiLink" class="gpay-launch-btn">📱 Open GPay / PhonePe / Paytm</a>
                 <div class="modal-sub-btns">
                     <button class="hd-qr-btn" onclick="downloadHighResQR()">📥 HD QR</button>
-                    <button class="share-qr-btn" onclick="shareHighResQR()">📤 Share QR</button>
+                    <button class="share-qr-btn" onclick="shareHighResQR()">📤 Share</button>
                     <button class="close-modal-btn" onclick="document.getElementById('payModal').style.display='none'">Close</button>
                 </div>
             </div>
@@ -939,7 +945,6 @@
 
         document.getElementById('headerLogo').src = CONFIG.logoUrl;
 
-        // Always default to Federal Bank UPI ID unless explicitly saved otherwise
         const upiField = document.getElementById('upiInput');
         const savedUpi = localStorage.getItem('digitravels_federal_upi');
         upiField.value = savedUpi ? savedUpi : CONFIG.defaultUpiId;
@@ -1213,7 +1218,10 @@
                             </button>
                             ${!isCustomerView ? `
                             <button class="btn btn-card-action share-btn" onclick="shareSingleCard('${cardId}', '${sectorLabel}-Option${index + 1}')">
-                                📤 Share
+                                📤 Share Image
+                            </button>
+                            <button class="btn btn-card-action single-link-btn" onclick="createSingleCustomerLink(${index})">
+                                🔗 Share Link
                             </button>` : ''}
                         </div>
                     </div>
@@ -1333,7 +1341,7 @@
             }, 50);
         }
 
-        // Download High-Resolution PNG of QR Card (with Logo, UPI ID & Mobile Number)
+        // Download High-Resolution PNG of QR Card
         async function downloadHighResQR() {
             try {
                 const target = document.getElementById('qrExportCard');
@@ -1385,34 +1393,46 @@
             }
         }
 
-        // Encode Current Cards into Shareable Customer URL
-        function createCustomerLink() {
-            if (currentParsedFlights.length === 0) return;
-
+        // Build Shareable URL from Flight List
+        function buildCustomerUrl(flightArray) {
             const payload = {
                 u: upiField.value.trim() || CONFIG.defaultUpiId,
-                f: currentParsedFlights
+                f: flightArray
             };
-
             const jsonStr = JSON.stringify(payload);
             const encoded = btoa(unescape(encodeURIComponent(jsonStr)));
             const baseUrl = window.location.href.split('#')[0].split('?')[0];
-            const shareUrl = `${baseUrl}#q=${encoded}`;
+            return `${baseUrl}#q=${encoded}`;
+        }
 
+        // Share Link for ALL Flight Cards
+        function createCustomerLink() {
+            if (currentParsedFlights.length === 0) return;
+            const shareUrl = buildCustomerUrl(currentParsedFlights);
             document.getElementById('generatedUrl').value = shareUrl;
             document.getElementById('shareLinkBox').style.display = 'flex';
+        }
+
+        // Share Link for a SINGLE Selected Flight Card
+        function createSingleCustomerLink(index) {
+            const selectedFlight = currentParsedFlights[index];
+            if (!selectedFlight) return;
+            const shareUrl = buildCustomerUrl([selectedFlight]);
+            document.getElementById('generatedUrl').value = shareUrl;
+            document.getElementById('shareLinkBox').style.display = 'flex';
+            document.getElementById('shareLinkBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
 
         function copyShareUrl() {
             const urlInput = document.getElementById('generatedUrl');
             urlInput.select();
             navigator.clipboard.writeText(urlInput.value);
-            alert("Customer payment link copied to clipboard!");
+            alert("Customer link copied to clipboard!");
         }
 
         function shareUrlToWhatsApp() {
             const url = document.getElementById('generatedUrl').value;
-            const msg = encodeURIComponent(`✈️ *DiGi Travels - Flight Quotation*\n\nView your selected flight fares and pay directly online using the link below:\n${url}\n\n_Note: Flight timings & fares are subject to change by the airline at any time._`);
+            const msg = encodeURIComponent(`✈️ *DiGi Travels - Flight Quotation*\n\nView your selected flight details and pay directly online using the link below:\n${url}\n\n_Note: Flight timings & fares are subject to change by the airline at any time._`);
             window.open(`https://wa.me/?text=${msg}`, '_blank');
         }
 

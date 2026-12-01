@@ -594,15 +594,40 @@
             background: rgba(0, 0, 0, 0.35);
             padding: 10px 20px;
             display: flex;
-            justify-content: space-between;
-            align-items: center;
+            flex-direction: column;
+            gap: 4px;
             font-size: 0.72rem;
             color: #94a3b8;
             border-top: 1px solid rgba(255, 255, 255, 0.06);
         }
 
+        .fc-footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
         .fc-footer strong {
             color: #e2e8f0;
+        }
+
+        .fc-disclaimer {
+            font-size: 0.65rem;
+            color: #64748b;
+            border-top: 1px dashed rgba(255, 255, 255, 0.08);
+            padding-top: 4px;
+            line-height: 1.35;
+        }
+
+        .portal-bottom-note {
+            margin-top: 28px;
+            text-align: center;
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+            opacity: 0.85;
+            padding: 10px 14px;
+            border-top: 1px solid var(--border-glass);
         }
 
         /* Action Buttons under each card */
@@ -751,8 +776,8 @@
 
         .modal-sub-btns {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 6px;
         }
 
         .gpay-launch-btn {
@@ -770,22 +795,33 @@
             background: rgba(59, 130, 246, 0.2);
             color: #60a5fa;
             border: 1px solid rgba(59, 130, 246, 0.4);
-            padding: 10px;
+            padding: 10px 6px;
             border-radius: 10px;
             cursor: pointer;
             font-weight: 700;
-            font-size: 0.8rem;
+            font-size: 0.76rem;
+        }
+
+        .share-qr-btn {
+            background: rgba(168, 85, 247, 0.2);
+            color: #c084fc;
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            padding: 10px 6px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.76rem;
         }
 
         .close-modal-btn {
             background: rgba(255, 255, 255, 0.1);
             color: #cbd5e1;
             border: none;
-            padding: 10px;
+            padding: 10px 6px;
             border-radius: 10px;
             cursor: pointer;
             font-weight: 600;
-            font-size: 0.8rem;
+            font-size: 0.76rem;
         }
     </style>
 </head>
@@ -832,7 +868,7 @@
                 <button class="btn btn-primary" onclick="generateCards()">✨ Generate Cards</button>
                 <button class="btn btn-link" id="copyLinkBtn" style="display:none;" onclick="createCustomerLink()">🔗 Create Customer Payment Link</button>
                 <button class="btn btn-success" id="downloadAllBtn" style="display:none;" onclick="downloadAllCards()">📥 Download All PNG</button>
-                <button class="btn btn-share-all" id="shareAllBtn" style="display:none;" onclick="shareAllCards()">📤 Share All</button>
+                <button class="btn btn-share-all" id="shareAllBtn" style="display:none;" onclick="shareAllCards()">📤 Share All Images</button>
                 <button class="btn btn-danger" onclick="clearAll()">🗑️ Clear</button>
             </div>
 
@@ -845,6 +881,11 @@
         </div>
 
         <div id="cardsContainer" class="cards-grid"></div>
+
+        <!-- Subtle Disclaimer Note at Bottom -->
+        <div class="portal-bottom-note" id="portalBottomNote" style="display:none;">
+            Provided by <strong>DiGi Travels</strong> • Note: Flight timings, availability, and fares are subject to change by the airline at any time. Timings shown reflect the status at the time of quotation.
+        </div>
     </div>
 
     <!-- UPI Payment Modal (High-Res QR with DiGi HuB Logo + Mobile Number + Editable Payment Details) -->
@@ -875,7 +916,8 @@
             <div class="modal-btns">
                 <a href="#" id="directUpiLink" class="gpay-launch-btn">📱 Open GPay / PhonePe / Paytm</a>
                 <div class="modal-sub-btns">
-                    <button class="hd-qr-btn" onclick="downloadHighResQR()">📥 HD QR PNG</button>
+                    <button class="hd-qr-btn" onclick="downloadHighResQR()">📥 HD QR</button>
+                    <button class="share-qr-btn" onclick="shareHighResQR()">📤 Share QR</button>
                     <button class="close-modal-btn" onclick="document.getElementById('payModal').style.display='none'">Close</button>
                 </div>
             </div>
@@ -986,7 +1028,7 @@
                 return;
             }
 
-            // No limit: renders all pasted flights
+            // Unlimited: renders every pasted flight block
             const parsedList = [];
 
             flightBlocks.forEach((block) => {
@@ -1152,8 +1194,13 @@
                             </div>
 
                             <div class="fc-footer">
-                                <div>📞 <strong>${f.phoneNum}</strong> | ${CONFIG.contactName}</div>
-                                <div>Subject to availability</div>
+                                <div class="fc-footer-top">
+                                    <div>📞 <strong>${f.phoneNum}</strong> | ${CONFIG.contactName}</div>
+                                    <div>Subject to availability</div>
+                                </div>
+                                <div class="fc-disclaimer">
+                                    Provided by ${CONFIG.agencyName} • Note: Flight timings & fares are subject to change by the airline at any time. Timings shown are as per current status.
+                                </div>
                             </div>
                         </div>
 
@@ -1174,6 +1221,10 @@
 
                 container.insertAdjacentHTML('beforeend', cardHTML);
             });
+
+            if (flights.length > 0) {
+                document.getElementById('portalBottomNote').style.display = 'block';
+            }
 
             if (!isCustomerView && flights.length > 0) {
                 document.getElementById('copyLinkBtn').style.display = 'inline-flex';
@@ -1301,6 +1352,33 @@
             }
         }
 
+        // Share High-Resolution QR Card Image Directly
+        async function shareHighResQR() {
+            try {
+                const target = document.getElementById('qrExportCard');
+                const canvas = await html2canvas(target, {
+                    scale: 4,
+                    useCORS: true,
+                    backgroundColor: "#ffffff"
+                });
+                const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png', 1.0));
+                const mob = document.getElementById('modalMobileInput').value.trim() || CONFIG.phone;
+                const file = new File([blob], `DiGiHuB-UPI-QR-${mob}.png`, { type: 'image/png' });
+
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    await navigator.share({
+                        files: [file],
+                        title: 'DiGi HuB UPI Payment QR',
+                        text: `Scan QR to pay ${document.getElementById('modalAmountDisplay').textContent} (${document.getElementById('modalSectorText').textContent})`
+                    });
+                } else {
+                    alert("Direct QR image sharing is not supported in this browser. Please click 'HD QR' to download and share.");
+                }
+            } catch (err) {
+                if (err.name !== 'AbortError') alert("QR Share Error: " + err.message);
+            }
+        }
+
         function closePayModal(e) {
             if (e.target.id === 'payModal') {
                 document.getElementById('payModal').style.display = 'none';
@@ -1334,7 +1412,7 @@
 
         function shareUrlToWhatsApp() {
             const url = document.getElementById('generatedUrl').value;
-            const msg = encodeURIComponent(`✈️ *DiGi Travels - Flight Quotation*\n\nView your selected flight fares and pay directly online using the link below:\n${url}`);
+            const msg = encodeURIComponent(`✈️ *DiGi Travels - Flight Quotation*\n\nView your selected flight fares and pay directly online using the link below:\n${url}\n\n_Note: Flight timings & fares are subject to change by the airline at any time._`);
             window.open(`https://wa.me/?text=${msg}`, '_blank');
         }
 
@@ -1440,6 +1518,7 @@
             document.getElementById('downloadAllBtn').style.display = 'none';
             document.getElementById('shareAllBtn').style.display = 'none';
             document.getElementById('shareLinkBox').style.display = 'none';
+            document.getElementById('portalBottomNote').style.display = 'none';
             currentParsedFlights = [];
             history.replaceState(null, null, ' ');
         }

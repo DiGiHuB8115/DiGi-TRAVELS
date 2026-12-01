@@ -818,7 +818,7 @@
         <!-- Agent Input Panel (Hidden automatically when customer opens shared link) -->
         <div class="input-panel" id="adminPanel">
             <div class="input-header">
-                <h2>✈️ Paste Flight Details Below (1 to 5 Flights)</h2>
+                <h2>✈️ Paste Flight Details Below (Unlimited Flights)</h2>
             </div>
 
             <div class="upi-config-row">
@@ -826,7 +826,7 @@
                 <input type="text" id="upiInput" value="918289828115@federal" placeholder="Enter UPI ID (e.g. 918289828115@federal)" onchange="saveUpiId()">
             </div>
 
-            <textarea id="rawInput" placeholder="Paste flight quote text copied from portal here..."></textarea>
+            <textarea id="rawInput" placeholder="Paste flight quote text copied from portal here (any number of flights)..."></textarea>
 
             <div class="btn-group">
                 <button class="btn btn-primary" onclick="generateCards()">✨ Generate Cards</button>
@@ -986,10 +986,10 @@
                 return;
             }
 
-            const blocksToRender = flightBlocks.slice(0, 5);
+            // No limit: renders all pasted flights
             const parsedList = [];
 
-            blocksToRender.forEach((block) => {
+            flightBlocks.forEach((block) => {
                 const lines = block.split('\n').map(l => l.trim()).filter(Boolean);
                 const headerLine = lines[0].replace(/^\d+\.\s*(?:✈️)?\s*/, '').replace(/\*/g, '');
                 const colonIdx = headerLine.indexOf(':');

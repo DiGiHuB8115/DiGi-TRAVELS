@@ -10,7 +10,7 @@
     <style>
         :root {
             --bg-main: #0b0f19;
-            --bg-glass: rgba(20, 27, 45, 0.8);
+            --bg-glass: rgba(20, 27, 45, 0.85);
             --border-glass: rgba(255, 255, 255, 0.12);
             --text-primary: #f8fafc;
             --text-secondary: #94a3b8;
@@ -22,7 +22,7 @@
 
         body.light-mode {
             --bg-main: #f1f5f9;
-            --bg-glass: rgba(255, 255, 255, 0.9);
+            --bg-glass: rgba(255, 255, 255, 0.92);
             --border-glass: rgba(15, 23, 42, 0.12);
             --text-primary: #0f172a;
             --text-secondary: #475569;
@@ -735,7 +735,7 @@
 
             <div class="upi-config-row">
                 <label for="upiInput">💳 UPI ID:</label>
-                <input type="text" id="upiInput" placeholder="നിങ്ങളുടെ UPI ID നൽകുക (ഉദാ: 8289828115@ybl)" onchange="saveUpiId()">
+                <input type="text" id="upiInput" placeholder="നിങ്ങളുടെ UPI ID നൽകുക" onchange="saveUpiId()">
             </div>
 
             <textarea id="rawInput" placeholder="പോർട്ടലിൽ നിന്ന് കോപ്പി ചെയ്ത ഫ്ലൈറ്റ് വിവരങ്ങൾ ഇവിടെ പേസ്റ്റ് ചെയ്യുക..."></textarea>
@@ -775,21 +775,17 @@
     </div>
 
     <script>
-        // ==========================================
-        // നിങ്ങളുടെ സ്ഥിരമായ വിവരങ്ങളും UPI ID-യും ഇവിടെ നൽകാം
-        // ==========================================
         const CONFIG = {
             agencyName: "DiGi Travels",
             logoUrl: "https://i.imgur.com/GLqbAYC.png",
             contactName: "HABEEB RAHMAN CHEKIDAPPURATH",
             phone: "8289828115",
             email: "digihubtravels@gmail.com",
-            defaultUpiId: "8289828115@okbizaxis" // നിങ്ങളുടെ UPI ID ഇവിടെ സ്ഥിരമായി മാറ്റാം
+            defaultUpiId: "8289828115@oksbi"
         };
 
         document.getElementById('headerLogo').src = CONFIG.logoUrl;
 
-        // Load saved UPI ID from browser storage or default
         const upiField = document.getElementById('upiInput');
         upiField.value = localStorage.getItem('digitravels_upi') || CONFIG.defaultUpiId;
 
@@ -797,7 +793,6 @@
             localStorage.setItem('digitravels_upi', upiField.value.trim());
         }
 
-        // Clock
         function updateClock() {
             const now = new Date();
             document.getElementById('liveTime').textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
@@ -806,7 +801,6 @@
         setInterval(updateClock, 1000);
         updateClock();
 
-        // Theme Toggle
         const themeBtn = document.getElementById('themeToggle');
         themeBtn.addEventListener('click', () => {
             document.body.classList.toggle('light-mode');
@@ -1053,7 +1047,6 @@
             }
         }
 
-        // Open UPI Payment Modal with Exact Amount QR & Direct GPay Intent
         function openPaymentModal(flightTitle, sector, displayPrice, numericAmount, upiId) {
             const finalUpi = upiId || upiField.value.trim() || CONFIG.defaultUpiId;
             if (!finalUpi) {
@@ -1091,7 +1084,6 @@
             }
         }
 
-        // Encode Current Cards into Shareable Customer URL
         function createCustomerLink() {
             if (currentParsedFlights.length === 0) return;
 
@@ -1122,8 +1114,7 @@
             window.open(`https://wa.me/?text=${msg}`, '_blank');
         }
 
-        // Check on Page Load if opened via Customer Link (#q=...)
-        window.addEventListener('DOMContentLoaded', () => {
+        function loadFromHash() {
             const hash = window.location.hash;
             if (hash && hash.startsWith('#q=')) {
                 try {
@@ -1142,9 +1133,11 @@
                     console.error("Invalid quote link data", e);
                 }
             }
-        });
+        }
 
-        // PNG Capture & Share Functions
+        window.addEventListener('DOMContentLoaded', loadFromHash);
+        window.addEventListener('hashchange', loadFromHash);
+
         async function cardToBlob(elementId) {
             const card = document.getElementById(elementId);
             const canvas = await html2canvas(card, {
